@@ -1,0 +1,52 @@
+body{
+            margin: 0 auto;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: white;
+        }
+        .confirmed-section{
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+
+        }
+        .confirmed-img{
+            display: flex;
+            
+        }
+        .confirmed-img img{
+            flex:1;
+            width: 350px;
+            height: 350px;
+        }
+        .order-detail {
+            position: absolute;
+            top:55%;
+            left: 35%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        @media (max-width:425px){
+            .confirmed-img{
+                position: absolute;
+                top: 25%;
+            }
+            .confirmed-img img{
+                width: 250px;
+                height: 250px;
+                
+            }
+            .order-detail{
+                text-align: center;
+                top: 60%;
+                left: 2%;
+                padding: 0 8px;
+            }
+            
+        }

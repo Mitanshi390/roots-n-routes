@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Homestays</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <style>
+    /*playing cards */
+    *,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+:root {
+  --color-dark: #202330;
+  --color-white: #fff;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-dark);
+}
+
+header {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  color: white;
+  text-align: center;
+  
+  p {
+    margin-bottom: 16px;
+  }
+  
+  h1 {
+    margin-bottom: 24px;
+    font-size: 44px;
+  }
+  
+  div {
+    margin-bottom: 24px;
+    font-sizer: 18px;
+    line-height: 32px;
+  }
+  
+  a {
+    font-size: 24px;
+    color: var(--color-white);
+    opacity: 1;
+    transition: opacity .3s linear;
+    
+    &:hover {
+      opacity: .8;
+    }
+  }
+}
+
+.l-cards {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.c-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 20px;
+  width: 100%;
+  height: 90vh;
+  min-height: 600px;
+  background-color: white;
+  border: 1px solid var(--color-dark);
+  
+  .c-card__description {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    
+    .c-card__tagline {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .c-card__title {
+      font-size: 36px;
+    }
+    
+    .c-card__excerpt {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .c-card__cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 32px;
+      
+      a {
+        width: max-content;
+        padding: 12px 24px;
+        border: 1px solid black;
+        color: black;
+        font-size: 16px;
+        text-decoration: none;
+      }
+    }
+  }
+    
+  .c-card__figure {
+    position: relative;
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.spacer {
+  width: 100%;
+  height: 100vh;
+}
+
+
+
+
+
+
+
+    /*3D spatial scroll zoom */
+    @keyframes zoom-in {
+  0% {
+    transform: translateZ(-1000px);
+    opacity: 0;
+    filter: blur(5px);
+  }
+  50% {
+    transform: translateZ(0px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translateZ(1000px);
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+.stuck-grid {
+  block-size: 100svh;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+
+  display: grid;
+  grid: repeat(4, 25dvh) / repeat(4, 25dvw);;
+  place-items: center;
+
+  position: sticky;
+  top: 0;
+
+  overflow: clip;
+
+  > .grid-item {
+    transform-style: preserve-3d;
+    font-size: 5vmin;
+    font-weight: lighter;
+    text-wrap: nowrap;
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: zoom-in linear both;
+        animation-timeline: scroll(root block);
+        will-change: transform, opacity, filter;
+      }
+    }
+
+    &.special.special {
+      grid-row: 2 / span 2;
+      grid-column: 2 / span 2;
+    }
+
+    > b {
+      font-size: 15vmin;
+    }
+
+    &:nth-of-type(1)  { animation-range: 40% 50% }
+    &:nth-of-type(2)  { animation-range: 20% 30% }
+    &:nth-of-type(3)  { animation-range: 52% 62% }
+    &:nth-of-type(4)  { animation-range: 50% 60% }
+    &:nth-of-type(5)  { animation-range: 45% 55% }
+    &:nth-of-type(6)  { animation-range: 10% 20% }
+    &:nth-of-type(7)  { animation-range: 90% 100% }
+    &:nth-of-type(8)  { animation-range: 30% 40% }
+    &:nth-of-type(9)  { animation-range: 80% 90% }
+    &:nth-of-type(10) { animation-range: 70% 80% }
+    &:nth-of-type(11) { animation-range: -10% 50% }
+    &:nth-of-type(12) { animation-range: 52% 62% }
+    &:nth-of-type(13) { animation-range: 15% 25% }
+    &:nth-of-type(14) { animation-range: 7% 17% }
+    &:nth-of-type(15) { animation-range: 75% 85% }
+    &:nth-of-type(16) { animation-range: 3% 13% }
+    &:nth-of-type(17) { animation-range: 87% 97% }
+    &:nth-of-type(18) { animation-range: 42% 52% }
+    &:nth-of-type(19) { animation-range: 57% 67% }
+    &:nth-of-type(20) { animation-range: 37% 47% }
+    &:nth-of-type(21) { animation-range: 12% 22% }
+    &:nth-of-type(22) { animation-range: 8% 18% }
+    &:nth-of-type(23) { animation-range: 84% 94% }
+    &:nth-of-type(24) { animation-range: 33% 43% }
+    &:nth-of-type(25) { animation-range: 48% 58% }
+    &:nth-of-type(26) { animation-range: 13% 23% }
+    &:nth-of-type(27) { animation-range: 78% 88% }
+    &:nth-of-type(28) { animation-range: 62% 72% }
+    &:nth-of-type(29) { animation-range: 31% 41% }
+    &:nth-of-type(30) { animation-range: 8% 18% }
+    &:nth-of-type(31) { animation-range: 4% 14% }
+    &:nth-of-type(32) { animation-range: 74% 84% }
+    &:nth-of-type(33) { animation-range: 61% 71% }
+    &:nth-of-type(34) { animation-range: 26% 36% }
+    &:nth-of-type(35) { animation-range: 63% 73% }
+    &:nth-of-type(36) { animation-range: 11% 21% }
+    &:nth-of-type(37) { animation-range: 89% 99% }
+    &:nth-of-type(38) { animation-range: 33% 43% }
+    &:nth-of-type(39) { animation-range: 88% 98% }
+    &:nth-of-type(40) { animation-range: 22% 32% }
+    &:nth-of-type(41) { animation-range: 16% 26% }
+    &:nth-of-type(42) { animation-range: 26% 36% }
+    &:nth-of-type(43) { animation-range: 66% 76% }
+    &:nth-of-type(44) { animation-range: 3% 13% }
+    &:nth-of-type(45) { animation-range: 44% 54% }
+    &:nth-of-type(46) { animation-range: 11% 21% }
+    &:nth-of-type(47) { animation-range: 23% 33% }
+    &:nth-of-type(48) { animation-range: 39% 49% }
+    &:nth-of-type(49) { animation-range: 59% 69% }
+    &:nth-of-type(50) { animation-range: 6% 16% }
+    
+    @supports (animation-timeline: scroll()) {
+
+      &:nth-of-type(1) { grid-area: 1/1 }
+      &:nth-of-type(2) { grid-area: 1/2 }
+      &:nth-of-type(3) { grid-area: 1/3 }
+      &:nth-of-type(4) { grid-area: 1/4 }
+      &:nth-of-type(5) { grid-area: 2/1 }
+      &:nth-of-type(6) { grid-area: 2/2 }
+      &:nth-of-type(7) { grid-area: 2/3 }
+      &:nth-of-type(8) { grid-area: 2/4 }
+      &:nth-of-type(9) { grid-area: 3/1 }
+      &:nth-of-type(10) { grid-area: 3/2 }
+      &:nth-of-type(11) { grid-area: 3/3 }
+      &:nth-of-type(12) { grid-area: 3/4 }
+      &:nth-of-type(13) { grid-area: 4/1 }
+      &:nth-of-type(14) { grid-area: 4/2 }
+      &:nth-of-type(15) { grid-area: 4/3 }
+      &:nth-of-type(16) { grid-area: 4/4 }
+      &:nth-of-type(17) { grid-area: 2/1 }
+      &:nth-of-type(18) { grid-area: 2/2 }
+      &:nth-of-type(19) { grid-area: 2/3 }
+      &:nth-of-type(20) { grid-area: 2/4 }
+      &:nth-of-type(21) { grid-area: 3/1 }
+      &:nth-of-type(22) { grid-area: 3/2 }
+      &:nth-of-type(23) { grid-area: 3/3 }
+      &:nth-of-type(24) { grid-area: 3/4 }
+      &:nth-of-type(25) { grid-area: 1/1 }
+      &:nth-of-type(26) { grid-area: 1/2 }
+      &:nth-of-type(27) { grid-area: 1/3 }
+      &:nth-of-type(28) { grid-area: 1/4 }
+      &:nth-of-type(29) { grid-area: 4/1 }
+      &:nth-of-type(30) { grid-area: 4/2 }
+      &:nth-of-type(31) { grid-area: 4/3 }
+      &:nth-of-type(32) { grid-area: 4/4 }
+      &:nth-of-type(33) { grid-area: 2/1 }
+      &:nth-of-type(34) { grid-area: 2/2 }
+      &:nth-of-type(35) { grid-area: 2/3 }
+      &:nth-of-type(36) { grid-area: 2/4 }
+      &:nth-of-type(37) { grid-area: 3/1 }
+      &:nth-of-type(38) { grid-area: 3/2 }
+      &:nth-of-type(39) { grid-area: 3/3 }
+      &:nth-of-type(40) { grid-area: 3/4 }
+      &:nth-of-type(41) { grid-area: 1/1 }
+      &:nth-of-type(42) { grid-area: 1/2 }
+      &:nth-of-type(43) { grid-area: 1/3 }
+      &:nth-of-type(44) { grid-area: 1/4 }
+      &:nth-of-type(45) { grid-area: 4/1 }
+      &:nth-of-type(46) { grid-area: 4/2 }
+      &:nth-of-type(47) { grid-area: 4/3 }
+      &:nth-of-type(48) { grid-area: 4/4 }
+      &:nth-of-type(49) { grid-area: 3/1 }
+      &:nth-of-type(50) { grid-area: 3/2 }
+      &:nth-of-type(51) { grid-area: 3/3 }
+      &:nth-of-type(52) { grid-area: 3/4 }
+    }
+  }
+}
+
+
+
+
+
+@layer support {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html {
+    block-size: 100%;
+    color-scheme: dark light;
+  }
+
+  body {
+    min-block-size: 400vh;
+    font-family: system-ui, sans-serif;
+  }
+}
+
+
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #0a1a2f, #021019);
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(10,10,10,0.2) 0%, rgba(0,0,0,0.7) 100%);
+      z-index: 0;
+    }
+    .hero-content{
+      position: absolute;
+      top:20vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+
+
+    }
+    /* ---- TITLE ---- */
+    .hero-content h1{
+      font-size: 5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      animation: slideDown 1.5s ease forwards;
+      z-index: 2;
+    }
+
+    @keyframes slideDown {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #dcdcdc;
+      margin-top: 10px;
+      letter-spacing: 1px;
+      animation: fadeIn 3.5s ease forwards;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+
+    /* ---- 3D SLIDER ---- */
+    .slider {
+      position: absolute;
+      bottom: -130px;
+      width: 250px;
+      height: 350px;
+      transform-style: preserve-3d;
+      animation: rotateCarousel 60s linear infinite;
+    }
+
+    .slider .item {
+      position: absolute;
+      width: 250px;
+      height: 350px;
+      top: 0;
+      left: 0;
+      transform:
+        rotateY(calc(var(--i) * (360deg / var(--total))))
+        translateZ(700px);
+      transform-origin: center;
+    }
+
+    .slider .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.5s ease;
+    }
+
+    .slider .item:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    @keyframes rotateCarousel {
+      from {
+        transform: rotateY(0deg);
+      }
+      to {
+        transform: rotateY(360deg);
+      }
+    }
+
+    /* ---- LIGHT EFFECT ---- */
+    .light {
+      position: absolute;
+      top: -100px;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(0,255,179,0.1), transparent 60%);
+      animation: moveLight 12s ease-in-out infinite;
+      mix-blend-mode: overlay;
+      z-index: 5;
+    }
+
+    @keyframes moveLight {
+      0%, 100% {
+        transform: translate(-20%, -10%) scale(1.1);
+      }
+      50% {
+        transform: translate(20%, 10%) scale(1.3);
+      }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1024px) {
+      .slider {
+        width: 200px;
+        height: 280px;
+      }
+      .slider .item {
+        width: 200px;
+        height: 280px;
+        transform:
+          rotateY(calc(var(--i) * (180deg / var(--total))))
+          translateZ(500px);
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slider {
+        width: 160px;
+        height: 220px;
+      }
+      .slider .item {
+        width: 160px;
+        height: 220px;
+        transform:
+          rotateY(calc(var(--i) * (360deg / var(--total))))
+          translateZ(360px);
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+    .reveal-on-scroll{
+     margin-top: 5rem;
+    background: linear-gradient(to right, rgb(255, 255, 255) 50%, rgb(37, 37, 37) 50%);
+    background-size: 200% 100%;
+    background-position-x: 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    margin-bottom: -250px;
+    margin-left: 50px;
+    line-height: 1.2;
+    outline: 6px dotted teal;
+    /* font-size: 1vw; */
+    max-width: 80vw;
+    }
+    
+      .scrolling-text-container {
+      width: 100%;
+      overflow: hidden; /* Hides text outside the container */
+      white-space: nowrap; /* Prevents text from wrapping */
+    }
+
+    .scrolling-text {
+      display: inline-block; /* Allows animation */
+      animation: scrollText 40s linear infinite; /* Adjust speed as needed */
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(25%); } /* Starts off-screen right */
+      100% { transform: translateX(-100%); } /* Ends off-screen left */
+    }
+
+    .autofade{
+      animation: autoFadeAnimation;
+      animation-timeline: view();
+    }
+    @keyframes autoFadeAnimation{
+      from{
+        opacity: 0;
+        transform: rotate(0deg);
+      }
+      to{
+        opacity: 1;
+        transform: rotate(360deg);
+      }
+    }
+
+  </style>
+  <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const animatedElement = document.getElementById('mySection');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animatedElement.classList.add('in-view');
+                    // Optionally, stop observing once animated
+                    observer.unobserve(animatedElement);
+                } else {
+                    // Optionally, remove the class if you want the animation to reset when out of view
+                    // animatedElement.classList.remove('in-view');
+                }
+            });
+        }, {
+            threshold: 0.5 // Trigger when 50% of the element is visible
+        });
+
+        observer.observe(animatedElement);
+    });
+  </script>
+
+</head>
+<body>
+  
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="autofade">Adventure Awaits</h1>
+    <p>Find your next stay in nature’s lap</p>
+    </div>
+
+    <div class="slider" style="--total:15">
+      <div class="item" style="--i:0"><img src="homeStay.jpg" alt=""></div>
+      <div class="item" style="--i:1"><img src="homeStay2.jpg" alt=""></div>
+      <div class="item" style="--i:2"><img src="homeStay3.jpg" alt=""></div>
+      <div class="item" style="--i:3"><img src="homeStay5.jpg" alt=""></div>
+      <div class="item" style="--i:4"><img src="homestay17.jpg" alt=""></div>
+      <div class="item" style="--i:5"><img src="homestays11.jpg" alt=""></div>
+      <div class="item" style="--i:6"><img src="homestays9.jpg" alt=""></div>
+      <div class="item" style="--i:7"><img src="homestays14.png" alt=""></div>
+      <div class="item" style="--i:8"><img src="homestays16.png" alt=""></div>
+      <div class="item" style="--i:9"><img src="homestays19.jpg" alt=""></div>
+      <div class="item" style="--i:10"><img src="homeStay.jpg" alt=""></div>
+      <div class="item" style="--i:11"><img src="homeStay2.jpg" alt=""></div>
+      <div class="item" style="--i:12"><img src="homeStay3.jpg" alt=""></div>
+      <div class="item" style="--i:13"><img src="homeStay5.jpg" alt=""></div>
+      <div class="item" style="--i:14"><img src="homestay17.jpg" alt=""></div>
+      
+    </div>
+  </section>
+  
+  <section class="hero">
+    
+    <div class="light"></div>
+    
+    <div class="hero-content">
+      <h1>Adventure Awaits</h1>
+      <p>Find your next stay in nature’s lap</p>
+    </div>
+
+    
+    <div class="scrolling-text-container">
+      <p class="scrolling-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio, vel? Nemo voluptatem earum vel distinctio rerum amet, voluptas deleniti beatae soluta molestias eos autem inventore omnis temporibus consectetur voluptatibus, blanditiis, cumque ipsa veritatis quidem ex. Debitis officiis a vel iusto vitae tenetur ex hic. Reprehenderit consectetur, tempore corrupti impedit fugit culpa dolorum id et earum. Officiis veniam aliquam vero excepturi quibusdam earum debitis consequatur? Id sunt, porro reprehenderit obcaecati architecto autem quo tempore eaque voluptas veritatis quisquam ad. Voluptas architecto quae maxime numquam ipsam dolore quidem aspernatur voluptatibus provident hic rem, eius commodi reiciendis a natus aperiam nisi aut autem.</p>
+    </div>
+    
+    <!-- <div class="slider" style="--total:10">
+      <div class="item" style="--i:0"><img src="homeStay.jpg" alt=""></div>
+      <div class="item" style="--i:1"><img src="homeStay2.jpg" alt=""></div>
+      <div class="item" style="--i:2"><img src="homeStay3.jpg" alt=""></div>
+      <div class="item" style="--i:3"><img src="homeStay5.jpg" alt=""></div>
+      <div class="item" style="--i:4"><img src="homestay17.jpg" alt=""></div>
+      <div class="item" style="--i:5"><img src="homestays11.jpg" alt=""></div>
+      <div class="item" style="--i:6"><img src="homestays9.jpg" alt=""></div>
+      <div class="item" style="--i:7"><img src="homestays14.png" alt=""></div>
+      <div class="item" style="--i:8"><img src="homestays16.png" alt=""></div>
+      <div class="item" style="--i:9"><img src="homestays19.jpg" alt=""></div>
+    </div> -->
+  </section>
+  <section class="text-reveal">
+    <!-- <div class="reveal-on-scroll">
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium possimus consequatur rem, fugiat dicta reiciendis repellat, sapiente quisquam id ipsa nulla similique veritatis asperiores dolorum sed aperiam architecto illum facilis dolores unde vel magnam ipsum! Laborum assumenda repellat, maxime cupiditate qui rem quibusdam mollitia ab laudantium dolorum pariatur voluptas. Eos magnam cum explicabo, vero necessitatibus alias rem porro dolorem ipsam. Quibusdam impedit fuga non cupiditate! Iste, saepe officia. Est minima sequi, temporibus beatae tenetur iusto fuga nesciunt nobis magnam eius praesentium eligendi ipsa expedita illum modi, fugit quibusdam necessitatibus? Accusamus, magnam nam a natus laborum commodi itaque nihil? Non, maxime?
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt mollitia ut impedit facilis sunt atque nesciunt incidunt perspiciatis qui? Ad animi omnis veniam, ducimus facere, dignissimos iure, ex perspiciatis natus nostrum id consequuntur cumque a porro laudantium est quaerat voluptates impedit veritatis rerum error numquam. Enim libero, esse ipsa exercitationem possimus accusantium consequatur pariatur, placeat et nesciunt dolores commodi adipisci vitae omnis necessitatibus sed error, ad dolore modi expedita dolorum nisi molestias quod? Impedit obcaecati atque similique, distinctio sequi sed nostrum, quo, odio minus excepturi repellat alias velit aperiam non totam. Quos similique cum quis officiis distinctio perferendis quam sit.
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tempore, totam quia nemo vero, magni alias eligendi nesciunt velit dolore esse saepe fuga, exercitationem quam. Quis id, ipsam minus fuga officia natus, perferendis veniam ipsum, odio unde mollitia aliquid quasi quidem rerum sequi reprehenderit? Error deleniti optio, rerum maiores libero provident eveniet odio veniam totam doloribus quia nihil debitis laborum laboriosam nisi aliquid omnis minima? Error rerum nesciunt libero et necessitatibus illum quam ullam laudantium, porro inventore quia atque, sunt quod laboriosam dolore dolorem culpa ut quasi eligendi quaerat reprehenderit sint veniam. Numquam ex debitis cupiditate repellendus et dolorum, quis nam.
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Facilis voluptatum eos soluta officiis nulla, quis nihil nemo obcaecati adipisci atque, cumque ipsa aliquam iste error possimus odit ipsam deleniti earum.
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, consectetur quibusdam. Voluptas et similique cupiditate iure, accusamus officia enim ea iste sapiente, omnis quas dolorum hic nulla! Magnam laboriosam minima, odit obcaecati odio ea vel saepe cupiditate qui corrupti ullam suscipit voluptates, beatae vitae voluptatibus rerum mollitia aliquid illum. Earum ipsam dolorem cum accusamus quam, unde labore. Veniam cumque optio vero ipsa neque quos exercitationem molestiae tempore ad error autem beatae consequuntur aperiam aut sit iste incidunt pariatur, ipsam culpa fuga. Accusamus, modi. Odit, a magnam architecto ullam molestias eius alias iure atque quibusdam eum numquam distinctio eligendi dicta nemo.
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique, quidem molestiae voluptatibus illo nihil aspernatur totam fuga cum voluptatum eligendi iste explicabo provident blanditiis unde, vel nesciunt. Blanditiis eveniet quo nemo dolores laboriosam eaque eum odio, iste accusamus. Perspiciatis atque quo necessitatibus at, iure, aspernatur nesciunt eligendi dolore tempore incidunt consequatur provident laudantium dolorum, similique laborum nobis iusto quasi excepturi ab dignissimos quia ratione voluptatibus accusantium! Quo voluptatum unde a mollitia suscipit laudantium nam quis, maxime iusto sit eveniet sint odio ea ullam nulla nihil autem obcaecati. Mollitia sequi dolorum quam obcaecati, maiores dolor consectetur aliquid repudiandae. Quam, neque sed?
+      </p>
+    </div> -->
+  </section>
+
+  <section class="hero2">
+<div class="stuck-grid">
+  <div class="grid-item">scroll()</div>
+  <div class="grid-item">text-box-trim</div>
+  <div class="grid-item">oklch()</div>
+  <div class="grid-item">pow()</div>
+  <div class="grid-item">@property</div>
+  <div class="grid-item">top-layer</div>
+  <div class="grid-item">@view-transition</div>
+  <div class="grid-item">var()</div>
+  <div class="grid-item">clamp()</div>
+  <div class="grid-item">view()</div>
+  <div class="grid-item special"><b>CSS</b></div>
+  <div class="grid-item">@layer</div>
+  <div class="grid-item">@swash</div>
+  <div class="grid-item">subgrid</div>
+  <div class="grid-item">in oklab</div>
+  <div class="grid-item">:popover-open</div>
+  <div class="grid-item">abs()</div>
+  <div class="grid-item">sin()</div>
+  <div class="grid-item">:has()</div>
+  <div class="grid-item">::marker</div>
+  <div class="grid-item">1cap</div>
+  <div class="grid-item">scrollbar-color</div>
+  <div class="grid-item">scroll-timeline</div>
+  <div class="grid-item">view-timeline</div>
+  <div class="grid-item">overlay</div>
+  <div class="grid-item">scale</div>
+  <div class="grid-item">ascent-override</div>
+  <div class="grid-item">initial-letter</div>
+  <div class="grid-item">inset</div>
+  <div class="grid-item">@container</div>
+  <div class="grid-item">accent-color</div>
+  <div class="grid-item">color-mix()</div>
+  <div class="grid-item">@scope</div>
+  <div class="grid-item">@starting-style</div>
+  <div class="grid-item">override-colors</div>
+  <div class="grid-item">anchor()</div>
+  <div class="grid-item">scroll-snap</div>
+  <div class="grid-item">::backdrop</div>
+  <div class="grid-item">::cue</div>
+  <div class="grid-item">:focus-visible</div>
+  <div class="grid-item">:user-valid</div>
+  <div class="grid-item">:fullscreen</div>
+  <div class="grid-item">:dir()</div>
+  <div class="grid-item">caret-color</div>
+  <div class="grid-item">aspect-ratio</div>
+  <div class="grid-item">cross-fade()</div>
+  <div class="grid-item">image-set()</div>
+  <div class="grid-item">env()</div>
+  <div class="grid-item">place-content</div>
+  <div class="grid-item">gap</div>
+</div>
+  </section>
+
+   <section class="hero3">
+
+  <header>
+    <p>Tagline</p>
+    <h1>Short heading goes here</h1>
+    <div>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti architecto exercitationem voluptates? Alias, obcaecati qui suscipit totam provident asperiores temporibus eveniet a. At sapiente quo quae dolorum accusamus. Libero, temporibus!
+    </div>
+    
+    
+     
+  </header>
+  
+<div class="l-cards">
+  <!-- CARD 1 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Explore The Horizons
+      </div>
+      
+      <h1 class="c-card__title">
+        Rustic Hillside
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Zzor es el bajista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestays8.jpg" alt="Zzor">
+    </figure>
+  </div>
+  
+  <!-- CARD 2 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Amón Lopez / Vocals
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestays11.jpg" alt="Amon Lopez">
+    </figure>
+  </div>
+  
+  <!-- CARD 3 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Marisa / Vocals
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Marisa es la voz femenina de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestay17.jpg" alt="Amon Lopez">
+    </figure>
+  </div>
+  
+  <!-- CARD 4 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Vicente / Guitars
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Vicente es el guitarrista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homeStay.jpg" alt="Vicente Payá">
+    </figure>
+  </div>
+  
+   <!-- CARD 5 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Leoben Conoy / Synths
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Leoben Conoy es el teclista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestay17.jpg" alt="Vicente Payá">
+    </figure>
+  </div>
+  
+</div>
+
+<div class="spacer"></div>
+
+   </section>
+   
+   <section class="hero3">
+
+  <header>
+    <p>Tagline</p>
+    <h1>Short heading goes here</h1>
+    <div>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti architecto exercitationem voluptates? Alias, obcaecati qui suscipit totam provident asperiores temporibus eveniet a. At sapiente quo quae dolorum accusamus. Libero, temporibus!
+    </div>
+    
+    
+     
+  </header>
+  
+<div class="l-cards">
+  <!-- CARD 1 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Explore The Horizons
+      </div>
+      
+      <h1 class="c-card__title">
+        Rustic Hillside
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Zzor es el bajista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestays8.jpg" alt="Zzor">
+    </figure>
+  </div>
+  
+  <!-- CARD 2 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Amón Lopez / Vocals
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestays11.jpg" alt="Amon Lopez">
+    </figure>
+  </div>
+  
+  <!-- CARD 3 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Marisa / Vocals
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Marisa es la voz femenina de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestay17.jpg" alt="Amon Lopez">
+    </figure>
+  </div>
+  
+  <!-- CARD 4 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Vicente / Guitars
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Vicente es el guitarrista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homeStay.jpg" alt="Vicente Payá">
+    </figure>
+  </div>
+  
+   <!-- CARD 5 -->
+  <div class="c-card">
+    <div class="c-card__description">
+      <div class="c-card__tagline">
+        Amon The Sign
+      </div>
+      
+      <h1 class="c-card__title">
+        Leoben Conoy / Synths
+      </h1>
+      
+      <div class="c-card__excerpt">
+        Leoben Conoy es el teclista de la banda de Darkwave española: Amon The sign
+      </div>
+      
+      <div class="c-card__cta">
+        <a href="https://www.youtube.com/watch?v=aqacOQpfbxc&ab_channel=AmonTheSign" target="_blank">Escuchar en Youtube</a>
+      </div>
+    </div>
+
+    <figure class="c-card__figure">
+      <img src="homestay17.jpg" alt="Vicente Payá">
+    </figure>
+  </div>
+  
+</div>
+
+<div class="spacer"></div>
+
+   </section>
+   <script>
+    // Register plugin
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Seleccionar todas las tarjetas y definir la distancia de stick
+const cards = gsap.utils.toArray(".c-card");
+const lastCardIndex = cards.length - 1;
+
+// Crear el ScrollTrigger para la primera y última tarjeta
+const firstCardST = ScrollTrigger.create({
+  trigger: cards[1],
+  start: "center center"
+});
+
+const lastCardST = ScrollTrigger.create({
+  trigger: cards[cards.length - 1],
+  start: "center center"
+});
+
+// Iterar sobre cada tarjeta
+cards.forEach((card, index) => {
+  const scale = index === lastCardIndex ? 1 : 0.4;
+  const scaleDown = gsap.to(card, {
+    scale: scale,
+  });
+
+  ScrollTrigger.create({
+    trigger: card,
+    start: "top top",
+    end: () => lastCardST.start,
+    pin: true,
+    pinSpacing: false,
+    scrub: 0.5,
+    ease: "none",
+    animation: scaleDown,
+    toggleActions: "restart none none reverse"
+  });
+});
+  </script>
+    
+ 
+</body>
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Awaits | Hero Section</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 1s ease-in-out;
+  background: linear-gradient(120deg, #00111a, #002b44);
+  color: #fff;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+  padding: 0 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- HERO TEXT ---- */
+.hero-content {
+  flex: 1;
+  z-index: 2;
+  animation: slideDown 1s ease-out forwards;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 400px;
+  color: #dcdcdc;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.hero-content button {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 30px;
+  color: #021019;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-content button:hover {
+  background: #0fffc7;
+  transform: translateY(-2px);
+}
+
+@keyframes slideDown {
+  0% { transform: translateY(-80px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ---- SIDE SLIDER ---- */
+.slider {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  
+  gap: 15px;
+  z-index: 3;
+}
+
+.slide {
+  width: 200px;
+  height: 250px;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: transform 0.4s ease, border 0.3s ease;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.slide:hover img {
+  transform: scale(1.1);
+}
+
+.slide.active {
+  border: 3px solid #00ffaa;
+  transform: scale(1.1);
+}
+
+/* ---- HERO BACKGROUND IMAGE ---- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.5);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-bg.active {
+  opacity: 1;
+}
+
+/* ---- OVERLAY ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+  z-index: 2;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg active" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')"></div>
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518684079-2ca7c62a245c?auto=format&fit=crop&w=1600&q=80')"></div>
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80')"></div>
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80')"></div>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1 id="hero-title">Discover Adventures</h1>
+    <p id="hero-text">Explore thrilling destinations, unforgettable homestays, and the beauty of nature with our curated travel experiences.</p>
+    <button>Explore Now</button>
+  </div>
+
+  <div class="slider">
+    <div class="slide active" data-bg="0" data-color="#002b44"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80"></div>
+    <div class="slide" data-bg="1" data-color="#3b3a24"><img src="https://images.unsplash.com/photo-1518684079-2ca7c62a245c?auto=format&fit=crop&w=400&q=80"></div>
+    <div class="slide" data-bg="2" data-color="#361c00"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80"></div>
+    <div class="slide" data-bg="3" data-color="#0d1a22"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400&q=80"></div>
+  </div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const backgrounds = document.querySelectorAll('.hero-bg');
+
+slides.forEach(slide => {
+  slide.addEventListener('click', () => {
+    // Remove active class
+    slides.forEach(s => s.classList.remove('active'));
+    backgrounds.forEach(bg => bg.classList.remove('active'));
+
+    // Activate selected
+    const index = slide.dataset.bg;
+    slide.classList.add('active');
+    backgrounds[index].classList.add('active');
+
+    // Change body background color
+    document.body.style.background = slide.dataset.color;
+  });
+});
+</script>
+
+</body> 
+</html> -->
+
+
+
+
+
+
+
+
+

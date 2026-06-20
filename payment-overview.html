@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>payment-overview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="overview.css">
+    <link rel="stylesheet" href="payment-overview.css">
+    <style>
+    /* .hero-section{
+    height:78px; 
+    background: #16a34a;
+    position: relative;
+    color: white;
+} 
+ .mid-section-row .item a:hover {
+  text-decoration: none;
+  box-shadow: 5px 5xp 5px 20px;
+  
+}
+.right-section i:hover{
+    color:white;
+}
+    
+
+.navbar .right-section i:hover {
+    font-size: 17px;
+    color: white;
+} 
+.main-header {
+    
+    box-shadow: none;
+
+}
+.mid-section-row .item a{
+    color: black;
+    font-weight: 300;
+}
+.right-section .search-bar{
+  display: flex;
+  align-items: center;
+  border: 1px solid #16a34a;
+  border-radius: 36px;
+  padding: 0 10px;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: none;
+    
+}
+.search-input{
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #16a34a;
+  font-size: 14px;
+  padding: 8px;
+}
+.search-bar input, .search-bar input::placeholder {
+    color:#16a34a;
+    font-weight: 100;
+}
+.right-section a{
+ color:rgb(34, 34, 34);
+}
+.navbar .right-section i {
+    color:black;
+}
+.profileImg-section{
+    position: relative;
+    height: 50vh;
+    background-color: #16a34a;
+}
+.navbar .right-section i:hover {
+    font-size: 17px;
+    
+}
+.profile-img{
+position: absolute;
+top:0;
+left:0px;
+border-radius: 50%;
+object-fit: contain;
+}
+.profile-img img{
+    width: 300px;
+}
+*/
+
+    </style>
+</head>
+<body>
+  
+    <section class="hero-section">
+    <div class="container-full hero-page">
+      <header class="main-header">
+        <nav class="navbar">
+          <div class="left-section logo">
+
+            <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+          </div>
+
+          <div class="mid-section">
+            <div class="mid-section-row">
+              <div class="item home"><a href="stays.html">Homestays</a></div>
+              <div class="item guide"><a href="guides.html">Guide</a></div>
+              <div class="item adventure"><a href="adventures.html">Adventure</a></div>
+              <div class="item event"><a href="#">Events</a></div>
+              <div class="item offer"><a href="#">Offers</a></div>
+            </div>
+          </div>
+
+
+          <div class="right-section">
+            <div class="search-bar">
+              <input type="text" placeholder="Search trips, stays, guides...">
+              <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+            <a href="#"><i class="fa-solid fa-user"></i></a>
+            <div class="menu-bar">
+            <ul class="menu-list">
+              <li><a href="">Account</a></li>
+              <li><a href="">Account</a></li>
+              <li><a href="">Account</a></li>
+            </ul>
+          </div>
+          </div>
+          <div class="hamburger" onclick="toggleNav()">&#9776;</div>
+          
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="Photos\Capture.PNG" alt="User Avatar">
+            </div>
+            <div class="user-welcome">
+              <h6>Welcome</h6>
+              <a href="login.html">Login/Sign Up</a>
+            </div>
+            <div class="close-menu">
+              <a href="homestayDetail.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+            </div>
+          </div>
+          <div class="mobile-menu-container">
+            <div class="menu-heading">
+              <div>Booking</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="stay-category-row">
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-house"></i></div>
+                  <div class="title">
+                    <a href="stays.html"> Stays</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+                  <div class="title">
+                    <a href="adventures.html">Adventures</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="title">
+                    <a href="guide.html">Guide</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+                  <div class="title">
+                    <a href="">More</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Profile</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="profile-link-row">
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="title">
+                    <h6>My Account</h6>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+                  <div class="title">
+                    <h6>My Bookings</h6>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+                  <div class="title">
+                    <h6>My Wallet</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </header>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="dashboard-container">
+        <!--Left side-->
+      <div class="dashboard-menu">
+          <div class="menu-items active">
+            <button class="menu-btn" onclick="">
+              Profile
+            </button>
+            <div class="separator-line"></div>
+            <button class="menu-btn" onclick="">
+              Bookings   
+            </button>
+            <div class="separator-line"></div>
+            <button class="menu-btn"> 
+            Payments
+            </button>
+            <div class="separator-line"></div>
+            <button class="menu-btn">
+              Setting
+            </button>
+            <div class="separator-line"></div>
+            <button class="menu-btn">
+              Log Out
+            </button>
+        </div>
+    </div>
+    <!--right section-->
+      <div class="menu-container">
+        <span>My Payments</span>
+        <div class="menu-option profile">
+        <div class="card-menu-container">
+          <div class="title payment-card">
+            <span>Credit & Debit Card</span>
+          </div>
+          <div class="payment-content">
+            <img src="" alt="">
+            <span></span>
+          </div>
+        </div>
+        <div class="upi-menu-container">
+          <div class="title payment-upi">
+            <span>UPI</span>
+          </div>
+          <div class="payment-content">
+            <img src="" alt="">
+            <span></span>
+          </div>
+        </div>
+       
+        </div>
+      
+      </div>
+      
+  </div>
+  </section>
+</body>
+</html>

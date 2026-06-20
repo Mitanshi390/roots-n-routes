@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+
+
+
+        /*typewriter effect*/
+        /*
+        .search-bar input{
+            overflow: hidden;
+            white-space: nowrap;
+            
+            animation:blink-caret .75s step-end infinite;
+            width: 300px;
+            font-family: monospace;
+        }
+        @keyframes blink-caret{
+            from,to {border-color: transparent;}
+            50% {border-color: orange;}
+            
+        }
+      */
+
+        .main-header{
+            background: #16a34a;
+        }
+        .row{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap:20px;
+        }
+        .col-bg-1, .card-bg-1{
+            background-image: url('Photos/homestays7.jpg');
+            background-color: rgba(0,0,0,50%);
+        }
+        .col{
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: calc(25% - 20px);
+        background-position: center;
+        background-size: cover;
+        padding: 30px 0;
+        
+        }
+        .card{
+        position: relative;
+        background-position: center;
+        background-size: cover;
+        margin:0.5rem;
+        display: flex;
+        flex-direction: column;
+        border: 10px solid white;
+        justify-content: flex-start;
+        align-content: center;
+        aspect-ratio: 3 / 4;
+        padding: 1rem;
+        box-sizing: border-box;
+        color: white;
+        flex-wrap: wrap;
+        align-content: center;
+        }
+        .card h4, .card p{
+            color: white;
+            font-family:  "Pinyon Script", cursive;
+        }
+        .card-overlay{
+            width: 100%;
+            height: 100%;
+            left:0%;
+            top:0% ;
+            position: absolute;
+            background-color: rgb(0 , 0, 0, 50%);
+        }
+        @media (max-width:440px){
+          .row{
+            flex-direction: column;
+          }
+          .col{
+            width: 100%;
+          }
+          .card{
+            width: 85%;
+            border:15px solid white;
+          }
+        }
+    </style>
+
+    <script>
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+    const searchInput = document.getElementById('searchInput');
+    const texts = "Search trips, stays, guides...";
+    const typingSpeed = 70; // Speed of typing (milliseconds per character)
+    const deletingSpeed = 40; // Speed of deleting
+    const delayBetweenTexts = 2000; // Delay before starting the next text (milliseconds)
+
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const currentText = texts;
+        
+    function typeWriterEffect() {
+        
+        if (isDeleting) {
+            // Deleting text
+            searchInput.placeholder = currentText.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            // Typing text
+            searchInput.placeholder = currentText.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+            // Pause at the end of the text
+            isDeleting = true;
+            setTimeout(typeWriterEffect, delayBetweenTexts);
+        } else if (isDeleting && charIndex === 0) {
+            // Move to the next text and restart typing
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            setTimeout(typeWriterEffect, typingSpeed); // Start typing the next phrase quickly
+        } else {
+            // Continue typing or deleting
+            const speed = isDeleting ? deletingSpeed : typingSpeed;
+            setTimeout(typeWriterEffect, speed);
+        }
+    }
+
+    // Start the effect
+    typeWriterEffect();
+});
+    </script>
+</head>
+<body>
+    <!-- <header class="main-header ">
+        <nav class="navbar">
+          <li class="left-section logo">
+
+            <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+          </li>
+
+          <li class="mid-section">
+            <ul class="mid-section-row">
+              <li class="item home"><a href="stays.html">Homestays</a></li>
+              <li class="item guide"><a href="guides.html">Guide</a></li>
+              <li class="item adventure"><a href="adventures.html">Adventure</a></li>
+              <li class="item event"><a href="#">Events</a></li>
+              <li class="item offer"><a href="#">Offers</a></li>
+            </ul>
+          </li>
+
+
+          <li class="right-section">
+            <div class="search-bar">
+              <input type="text" id="searchInput" value="" >
+              <button><i class="fa-solid fa-magnifying-glass" id="toSearch"></i></button>
+            </div>
+
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+            <div class="profile-content">
+              <i class="fa-solid fa-user"></i>
+              <div class="menu-bar">
+                <ul class="menu-list">
+                  <li><a href="overview.html">Profile</a></li>
+                  <li><a href="wishlist.html">Bookings</a></li>
+                  <li><a href="login.html">Login</a></li>
+                </ul>
+              </div>
+            </div>
+            <a href="login.html"><i class="fa-solid fa-right-to-bracket" ></i></a>
+          </li>
+          <li class="hamburger" onclick="toggleNav()">&#9776;</li>
+
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="Photos\Capture.PNG" alt="User Avatar">
+            </div>
+            <div class="user-welcome">
+              <h6>Welcome</h6>
+              <a href="login.html">Login/Sign Up</a>
+            </div>
+            <div class="close-menu">
+              <a href="index.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+            </div>
+          </div>
+          <div class="mobile-menu-container">
+            <div class="menu-heading">
+              <div>Booking</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="stay-category-row">
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-house"></i></div>
+                  <div class="title">
+                    <a href="stays.html"> Stays</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+                  <div class="title">
+                    <a href="adventures.html">Adventures</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="title">
+                    <a href="guides.html">Guide</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+                  <div class="title">
+                    <a href="">More</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Profile</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="profile-link-row">
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="title">
+                    <a href="overview.html">Account</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+                  <div class="title">
+                    <a href="bookings.html">Booking</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+                  <div class="title">
+                    <a href="wishlist.html">Wishlist</a>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Contact us</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="contact-details">
+              <h6>Help & Support<h6>
+                  <h6>Feedback & Suggestion<h6>
+            </div>
+          </div>
+        </div>
+
+
+      </header> -->
+
+    <!-- <header class="main-header">
+        <nav class="navbar">
+          <li class="left-section logo">
+
+            <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+          </li>
+
+          <li class="mid-section">
+            <ul class="mid-section-row">
+              <li class="item home"><a href="stays.html">Homestays</a></li>
+              <li class="item guide"><a href="guides.html">Guide</a></li>
+              <li class="item adventure"><a href="adventures.html">Adventure</a></li>
+              <li class="item event"><a href="#">Events</a></li>
+              <li class="item offer"><a href="#">Offers</a></li>
+            </ul>
+          </li>
+
+
+          <li class="right-section">
+            <div class="search-bar">
+              <input type="text" placeholder="Search trips, stays, guides...">
+              <button><i class="fa-solid fa-magnifying-glass" id="toSearch"></i></button>
+            </div>
+
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+            <div class="profile-content">
+              <i class="fa-solid fa-user"></i>
+              <div class="menu-bar">
+                <ul class="menu-list">
+                  <li><a href="overview.html">Profile</a></li>
+                  <li><a href="wishlist.html">Bookings</a></li>
+                  <li><a href="login.html">Login</a></li>
+                </ul>
+              </div>
+            </div>
+            <a href="login.html"><i class="fa-solid fa-right-to-bracket" ></i></a>
+          </li>
+          <li class="hamburger" onclick="toggleNav()">&#9776;</li>
+
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="Photos\Capture.PNG" alt="User Avatar">
+            </div>
+            <div class="user-welcome">
+              <h6>Welcome</h6>
+              <a href="login.html">Login/Sign Up</a>
+            </div>
+            <div class="close-menu">
+              <a href="index.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+            </div>
+          </div>
+          <div class="mobile-menu-container">
+            <div class="menu-heading">
+              <div>Booking</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="stay-category-row">
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-house"></i></div>
+                  <div class="title">
+                    <a href="stays.html"> Stays</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+                  <div class="title">
+                    <a href="adventures.html">Adventures</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="title">
+                    <a href="guides.html">Guide</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+                  <div class="title">
+                    <a href="">More</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Profile</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="profile-link-row">
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="title">
+                    <a href="overview.html">Account</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+                  <div class="title">
+                    <a href="bookings.html">Booking</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+                  <div class="title">
+                    <a href="wishlist.html">Wishlist</a>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Contact us</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="contact-details">
+              <h6>Help & Support<h6>
+                  <h6>Feedback & Suggestion<h6>
+            </div>
+          </div>
+        </div>
+
+
+      </header> -->
+    <div class="creative-section">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col col-bg-1">
+                    <div class="card-overlay">
+
+                    </div>
+                    <div class="card card-bg-1">
+                        <p>Sweet Homestays</p>
+            
+                        <h4>Rustic Hillside</h4>
+
+                    </div>
+                </div>
+
+                <div class="col col-bg-1">
+                    <div class="card-overlay">
+
+                    </div>
+                    <div class="card card-bg-1">
+                        <p>Sweet Homestays</p>
+            
+                        <h4>Rustic Hillside</h4>
+
+                    </div>
+                </div>
+
+                <div class="col col-bg-1">
+                    <div class="card-overlay">
+
+                    </div>
+                    <div class="card card-bg-1">
+                        <p>Sweet Homestays</p>
+            
+                        <h4>Rustic Hillside</h4>
+
+                    </div>
+                </div>
+
+                <div class="col col-bg-1">
+                    <div class="card-overlay">
+
+                    </div>
+                    <div class="card card-bg-1">
+                        <p>Sweet Homestays</p>
+            
+                        <h4>Rustic Hillside</h4>
+
+                    </div>
+                </div>
+
+                
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

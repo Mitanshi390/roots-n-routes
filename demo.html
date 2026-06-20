@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homestay Booking - Filter & Sort</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+
+    /* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f9fafb;
+  color: #111827;
+}
+
+/* ===== Floating Buttons ===== */
+.filter-sort-buttons {
+  width: 100%;
+  position: fixed;
+  bottom: 20px;
+  
+  gap: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+
+}
+
+.open-filter-btn,
+.open-sort-btn {
+width:calc(50% - 10px);
+
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.open-filter-btn:hover,
+.open-sort-btn:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+
+}
+
+/* ===== Common Modal Styles (Filter + Sort) ===== */
+.filter-mobile,
+.sort-mobile {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 70vh;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  z-index: 999;
+  transition: bottom 0.4s ease;
+  overflow: hidden;
+}
+
+.filter-mobile.active,
+.sort-mobile.active {
+  bottom: 0;
+}
+
+.filter-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.filter-header h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+/* ===== Filter Body ===== */
+.filter-body {
+  flex: 1;
+  display: flex;
+  overflow-y: auto;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.filter-categories {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 100px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.filter-category {
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-weight: 500;
+  color: #6b7280;
+  padding: 0.4rem 0;
+  transition: all 0.3s;
+}
+
+.filter-category.active,
+.filter-category:hover {
+  color: #16a34a;
+  border-right: 3px solid #16a34a;
+  padding-right: 0.5rem;
+}
+
+.filter-options {
+  flex: 1;
+}
+
+.filter-option {
+  display: none;
+}
+
+.filter-option.active {
+  display: block;
+}
+
+.filter-option label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.filter-option input {
+  accent-color: #16a34a;
+}
+
+/* ===== Sort Body ===== */
+.sort-body {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  overflow-y: auto;
+}
+
+.sort-body label {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #374151;
+}
+
+.sort-body input[type="radio"] {
+  accent-color: #16a34a;
+  transform: scale(1.1);
+}
+
+/* ===== Footer ===== */
+.filter-footer , .sort-footer {
+  border-top: 1px solid #e5e7eb;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-around;
+}
+
+.apply-btn, .cancel-btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.apply-btn {
+  background-color: #16a34a;
+  color: #fff;
+}
+
+.cancel-btn {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* Scrollbar subtle styling */
+.filter-body::-webkit-scrollbar,
+.sort-body::-webkit-scrollbar {
+  width: 5px;
+}
+.filter-body::-webkit-scrollbar-thumb,
+.sort-body::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== Floating Buttons ===== -->
+  <div class="filter-sort-buttons">
+    <button class="open-filter-btn" onclick="openFilter()"> 
+      <i class="fa-solid fa-filter"></i> Filter
+    </button>
+    <button class="open-sort-btn" onclick="openSort()">
+      <i class="fa-solid fa-arrow-up-wide-short"></i> Sort
+    </button>
+  </div>
+
+  <!-- ===== FILTER MOBILE ===== -->
+  <section class="filter-mobile" id="filter-mobile-id">
+    <div class="filter-content">
+      <div class="filter-header">
+        <h4>Filters</h4>
+        <button class="close-btn" onclick="closeFilter()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="filter-body">
+        <div class="filter-categories">
+          <button class="filter-category active" onclick="filterSelection(event, 'stayss')">Stays</button>
+          <button class="filter-category" onclick="filterSelection(event, 'destination')">Destination</button>
+          <button class="filter-category" onclick="filterSelection(event, 'adventure')">Adventure</button>
+          <button class="filter-category" onclick="filterSelection(event, 'price')">Price</button>
+        </div>
+
+        <div class="filter-options">
+          <div class="filter-option stayss active">
+            <label><input type="checkbox" /> Homestays</label>
+            <label><input type="checkbox" /> Hotels</label>
+            <label><input type="checkbox" /> Apartments</label>
+          </div>
+
+          <div class="filter-option destination">
+            <label><input type="checkbox" /> Mountains</label>
+            <label><input type="checkbox" /> Beach</label>
+            <label><input type="checkbox" /> Forest</label>
+          </div>
+
+          <div class="filter-option adventure">
+            <label><input type="checkbox" /> Trekking</label>
+            <label><input type="checkbox" /> Camping</label>
+            <label><input type="checkbox" /> Rafting</label>
+          </div>
+
+          <div class="filter-option price">
+            <label><input type="checkbox" /> $</label>
+            <label><input type="checkbox" /> $$</label>
+            <label><input type="checkbox" /> $$$</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <button class="apply-btn">Apply</button>
+        <button class="cancel-btn" onclick="closeFilter()">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SORT MOBILE ===== -->
+  <section class="sort-mobile" id="sort-mobile-id">
+    <div class="filter-content">
+      <div class="filter-header">
+        <h4>Sort By</h4>
+        <button class="close-btn" onclick="closeSort()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sort-body">
+        <label><input type="radio" name="sort" /> Price: Low to High</label>
+        <label><input type="radio" name="sort" /> Price: High to Low</label>
+        <label><input type="radio" name="sort" /> Rating: High to Low</label>
+        <label><input type="radio" name="sort" /> Recommendation</label>
+        <label><input type="radio" name="sort" /> Oldest First</label>
+      </div>
+
+      <div class="filter-footer">
+        <button class="apply-btn">Apply</button>
+        <button class="cancel-btn" onclick="closeSort()">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <script >
+
+    // === Filter Toggle ===
+function openFilter() {
+  document.getElementById("filter-mobile-id").classList.add("active");
+}
+function closeFilter() {
+  document.getElementById("filter-mobile-id").classList.remove("active");
+}
+
+// === Sort Toggle ===
+function openSort() {
+  document.getElementById("sort-mobile-id").classList.add("active");
+}
+function closeSort() {
+  document.getElementById("sort-mobile-id").classList.remove("active");
+}
+
+// === Filter Category Switching ===
+function filterSelection(event, category) {
+  document.querySelectorAll(".filter-option").forEach(opt => opt.classList.remove("active"));
+  document.querySelector(`.${category}`).classList.add("active");
+
+  document.querySelectorAll(".filter-category").forEach(btn => btn.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+  </script>
+</body>
+</html>

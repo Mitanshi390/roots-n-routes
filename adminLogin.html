@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-login-form</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <section class="login-section">
+    <div class="login-content">
+        <h1>Explore Horizons</h1>
+        <p>" Where Your Dream Destination Become Reality "</p>
+    </div>
+
+    <div class="login-container">
+      <form class="login-form" id="login">
+        <h2>Welcome Back</h2>
+        <label for="username">Username</label>
+        <input type="text" id="username" required placeholder="Enter Username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter Password"><i class="fa-regular fa-eye-slash"  id="eyeIcon"></i>
+
+        <a href="#">Forgot password?</a>
+
+        <!-- <div class="term-condition" style="margin: 10px 0;">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to all the statements in terms and services.</label>
+        </div> -->
+
+        <button type="submit">Sign In</button>
+
+        <div class="create-account">
+          <!-- <p>Don't have an account?</p> 
+          <a href="signUp.html">Sign Up</a> -->
+        </div>
+      </form>
+    </div>
+  </section>
+
+<script>
+    document.getElementById('login').addEventListener("submit",function(event){
+        event.preventDefault();
+        const adminUsername="mitanshi";
+        const adminEmail="mitanshi390@gmail.com";
+        const adminPassword="12345678";
+        let username=document.getElementById('username').value;
+        let password=document.getElementById('password').value;
+        let isAdmin=false;
+        if(username===adminUsername && password===adminPassword){
+            isAdmin=true;
+            alert("Login successful !");
+            window.location.href="adminPanel.html";
+        }
+        else if(username!==adminUsername){
+            alert("Incorrect Username");
+            return;
+        }
+        else{
+            alert("Incorrect password ");
+            return;
+        }
+    });
+
+
+
+
+    
+</script>
+</body>
+
+</html>

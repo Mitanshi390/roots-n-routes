@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adventure Hero — 3D Reel Slider</title>
+  <style>
+    /* ---------------------
+       Basic layout
+       ----------------------*/
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --accent:#ff6b35; /* warm orange */
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.06);
+      --gap: 20px;
+      --reel-size: 200px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(255,107,53,0.06), transparent 8%), var(--bg);
+      color:#e6eef6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .hero{
+      width:100%;
+      max-width:1200px;
+      position:relative;
+      overflow:hidden;
+      border-radius:18px;
+      padding:48px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 1fr 560px;
+      gap:40px;
+      align-items:center;
+    }
+
+    /* ---------------------
+       Heading with curtain reveal
+       ----------------------*/
+    .headline-wrap{
+      position:relative;
+      overflow:visible;
+      height:140px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      flex-direction:column;
+    }
+
+    h1{
+      font-size:48px;
+      line-height:1.02;
+      margin:0;
+      letter-spacing:-0.5px;
+      transform-origin:center top;
+      /* entrance handled by JS keyframe */
+      opacity:0;
+      transform: translateY(-40px) scaleY(0.98);
+      animation: dropIn 900ms cubic-bezier(.2,.9,.3,1) forwards 200ms;
+    }
+
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      max-width:640px;
+      font-size:16px;
+      opacity:0;
+      transform: translateY(-10px);
+      animation: fadeIn 700ms ease forwards 600ms;
+    }
+
+    /* curtain effect: two halves slide away */
+    .curtain{
+      position:absolute;
+      left:0;right:0;top:0;bottom:0;
+      pointer-events:none;
+    }
+    .curtain .half{
+      position:absolute;
+      top:8px; /* little offset so it feels like covering heading */
+      height:96px;
+      width:50%;
+      background:linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.35));
+      transform-origin:center;
+      border-radius:8px;
+      filter:blur(0.4px);
+      animation: curtainOpen 900ms cubic-bezier(.2,.9,.3,1) forwards 150ms;
+    }
+    .curtain .left{left:0}
+    .curtain .right{right:0}
+
+    @keyframes curtainOpen{
+      0%{transform:translateX(0);opacity:1}
+      60%{transform:translateX(0);opacity:1}
+      100%{transform:translateX(-120%);opacity:0}
+    }
+
+    @keyframes dropIn{
+      0%{opacity:0; transform: translateY(-60px) scaleY(0.98)}
+      60%{opacity:1; transform: translateY(8px) scaleY(1.01)}
+      100%{opacity:1; transform: translateY(0) scaleY(1)}
+    }
+    @keyframes fadeIn{ to {opacity:1; transform:none} }
+
+    /* CTA buttons */
+    .cta-row{display:flex;gap:16px;margin-top:18px}
+    .btn{padding:12px 18px;border-radius:12px;background:var(--accent);color:#081122;border:none;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,53,0.12)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* ---------------------
+       Reel slider area
+       ----------------------*/
+    .reel-area{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      perspective:1200px;
+      min-height:380px;
+      position:relative;
+    }
+
+    .reel-stage{
+      width:100%;
+      height:100%;
+      transform-style:preserve-3d;
+      transition:transform 900ms cubic-bezier(.2,.9,.3,1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform: translateY(60px) scale(0.98);
+      opacity:0;
+      animation: riseUp 900ms cubic-bezier(.2,.9,.3,1) forwards 500ms;
+    }
+    @keyframes riseUp{
+      to{transform:none;opacity:1}
+    }
+
+    .carousel{
+      width:100%;
+      max-width:520px;
+      height:340px;
+      position:relative;
+      transform-style:preserve-3d;
+    }
+
+    .reel{
+      position:absolute;
+      inset:0;
+      transform-style:preserve-3d;
+      transition:transform 900ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    .slide{
+      position:absolute;
+      left:50%;top:50%;
+      width:var(--reel-size);
+      height:var(--reel-size);
+      margin-left:calc(var(--reel-size) / -2);
+      margin-top:calc(var(--reel-size) / -2);
+      border-radius:50%;
+      overflow:hidden;
+      background:var(--glass);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 12px 30px rgba(2,6,23,0.5), inset 0 -6px 18px rgba(0,0,0,0.25);
+      transform-origin:center center;
+      transition:transform 600ms ease, box-shadow 300ms ease, filter 600ms ease;
+      backface-visibility:hidden;
+      cursor:pointer;
+    }
+    .slide img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .slide .label{
+      position:absolute;bottom:6px;left:6px;right:6px;padding:8px 10px;border-radius:999px;font-size:13px;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.5));color:white;text-align:center;opacity:0.95;
+      transform:translateY(8px);
+    }
+
+    .slide:hover{transform:scale(1.06) translateZ(40px); box-shadow: 0 28px 60px rgba(2,6,23,0.7)}
+
+    /* small nav */
+    .nav-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.08);cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+    .dot.active{background:var(--accent);box-shadow:0 6px 14px rgba(255,107,53,0.12)}
+
+    /* arrows */
+    .arrow{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.35);border-radius:12px;padding:8px;backdrop-filter:blur(4px);cursor:pointer}
+    .arrow.right{left:auto;right:12px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:28px}
+      .reel-area{min-height:300px}
+    }
+    @media (max-width:540px){
+      h1{font-size:28px}
+      .carousel{max-width:320px;height:260px}
+      :root{--reel-size:140px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <section class="hero" aria-labelledby="hero-title">
+
+    <div class="headline-wrap">
+      <div class="curtain" aria-hidden="true">
+        <div class="half left"></div>
+        <div class="half right"></div>
+      </div>
+
+      <h1 id="hero-title">Feel the rush — Adventure trips that awaken you</h1>
+      <p class="lead">From canyon swings to alpine treks — curated adventure experiences with local guides. Explore hand-picked trips, watch the reel and book the one that makes your heart race.</p>
+      <div class="cta-row">
+        <button class="btn">Explore trips</button>
+        <button class="btn ghost">View itineraries</button>
+      </div>
+    </div>
+  </section>
+  <section class="reel-slider">
+    <div class="reel-area">
+      <div class="reel-stage">
+        <div class="carousel" id="carousel" role="list">
+          <div class="reel" id="reel"></div>
+          <div class="nav-controls" id="nav"></div>
+          <div class="arrow left" id="prevBtn" title="Previous">&#9664;</div>
+          <div class="arrow right" id="nextBtn" title="Next">&#9654;</div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <script>
+    /* ---------------------
+       Carousel: place slides on circular path in 3D
+       ----------------------*/
+    const images = [
+      {src:'review1.png', label:'Canyon Swing'},
+      {src:'review2.png', label:'Whitewater Rafting'},
+      {src:'review3.png', label:'Rock Climbing'},
+      {src:'review4.png', label:'Paragliding'},
+      {src:'review2.png', label:'Desert Safari'}
+    ];
+
+    const reel = document.getElementById('reel');
+    const nav = document.getElementById('nav');
+    const radius = 220; // distance from center
+    let angle = 0; // rotation angle
+    let current = 0;
+
+    function createSlides(){
+      const n = images.length;
+      images.forEach((it,i)=>{
+        const s = document.createElement('div');
+        s.className='slide';
+        s.setAttribute('role','listitem');
+        const img = document.createElement('img'); img.src = it.src; img.alt = it.label;
+        const lbl = document.createElement('div'); lbl.className='label'; lbl.textContent = it.label;
+        s.appendChild(img); s.appendChild(lbl);
+
+        // position around circle
+        const theta = (360 / n) * i;
+        s.style.transform = `rotateY(${theta}deg) translateZ(${radius}px)`;
+
+        s.addEventListener('click', ()=>{
+          rotateTo(i);
+        });
+        reel.appendChild(s);
+
+        // dot
+        const dot = document.createElement('div'); dot.className='dot';
+        dot.addEventListener('click', ()=> rotateTo(i));
+        nav.appendChild(dot);
+      });
+      updateDots();
+      // initial rotation
+      setTimeout(()=>applyRotation(), 50);
+    }
+
+    function applyRotation(){
+      reel.style.transform = `translateZ(-${radius}px) rotateY(${angle}deg)`;
+    }
+
+    function rotateTo(i){
+      const n = images.length;
+      // target angle so item i faces front (0deg)
+      angle = - (360 / n) * i;
+      current = i;
+      applyRotation();
+      updateDots();
+    }
+
+    function next(){ rotateTo((current + 1) % images.length); }
+    function prev(){ rotateTo((current - 1 + images.length) % images.length); }
+
+    function updateDots(){
+      const dots = Array.from(nav.children);
+      dots.forEach((d,idx)=> d.classList.toggle('active', idx===current));
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', next);
+    document.getElementById('prevBtn').addEventListener('click', prev);
+
+    // keyboard support
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') next();
+      if(e.key === 'ArrowLeft') prev();
+    });
+
+    // autoplay subtle
+    let autoplay = setInterval(next, 4500);
+    // pause on hover
+    reel.addEventListener('mouseover', ()=> clearInterval(autoplay));
+    reel.addEventListener('mouseleave', ()=> autoplay = setInterval(next, 4500));
+
+    // create
+    createSlides();
+
+    // small polish: reveal curtain halves (they animate via CSS when loaded). If you want to replay, call replayCurtain().
+    function replayCurtain(){
+      const left = document.querySelector('.curtain .left');
+      const right = document.querySelector('.curtain .right');
+      left.style.animation = 'none'; right.style.animation = 'none';
+      requestAnimationFrame(()=>{
+        left.style.animation = ''; right.style.animation = '';
+      });
+    }
+
+  </script>
+</body>
+</html>

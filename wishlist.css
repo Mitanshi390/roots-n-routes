@@ -1,0 +1,89 @@
+.main-header{
+  
+  height:78px; 
+  background: #16a34a;
+  position: relative;
+  color: white;
+}
+
+.mid-section-row .item a:hover {
+  
+  color: rgb(186, 253, 184);
+}
+.navbar .right-section :hover{
+  color:white;
+  font-size: 14px;
+}
+
+
+body{
+        background-color: rgb(255, 251, 251);
+      }
+      .wishlist-section{
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+      }
+      .wishlist-container{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .wishlist-row{
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+      }
+      .wishlist-card{
+        width: calc(25% - 30px);
+      }
+      .homestay-card{
+        width: 100%;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .remove-btn{
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        cursor: pointer;
+        color: white;
+        font-size: 1.2rem;
+        background-color: rgba(255,255 , 255, 0.8);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        padding: 3px 6px;
+        border: none;
+      }
+      .remove-btn img{
+        
+      }
+      remove-btn:hover {
+      background-color: black; /* Lighter background on hover */
+      }
+      @media (max-width:425px) {
+        .wishlist-card{
+          width: calc(50% - 30px);
+        }
+        .container{
+          padding: 50px 0px;
+        }
+        .homestay-card .homestay-details{
+          padding:10px;
+        }
+      }
+
+      
+      
+      
+      

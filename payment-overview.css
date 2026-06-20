@@ -1,0 +1,15 @@
+.title{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.25rem;
+}
+.menu-container{
+    width:100%;
+}
+.card-menu-container , .upi-menu-container{
+    background-color: white;
+    border-radius:4px;
+    border:1px solid rgba(124, 124, 124, 0.473)
+}
+

@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+.parallax-story {
+  position: relative;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background 1s ease-in-out;
+}
+
+#story1 {
+  background-image: url('review1.png');
+}
+#story2 {
+  background-image: url('review2.png');
+}
+#story3 {
+  background-image: url('review3.png');
+}
+
+.story-content {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.story-content h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.story-content p {
+  font-weight: bold;
+  color: #ffd369;
+  margin: 0.5rem 0;
+}
+
+.story-content span {
+  font-size: 1rem;
+  color: #eee;
+}

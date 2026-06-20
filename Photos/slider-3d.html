@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       *{
+        margin:0;
+        padding:0;
+        box-sizing: border-box;
+       } 
+       body{
+        background-color:#D2D2D2;
+        background-image:repeating-linear-gradient(
+            to right,transparent 0 100px,
+            #25283b22 100px 101px
+        ),
+        -o-repeating-linear-gradient(
+            to bottom,transparent 0 100px,
+            #25283b22 100px 101px
+        );
+       }
+       body::before{
+        position:absolute;
+        width: min(1400px,90vw);
+        top:10%;
+        left:50%;
+        height:90%;
+        transform: translateX(-50%);
+        content:'';
+        background: #2A7B9B;
+        background: linear-gradient(180deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+        /*background-image:url(trekking.jpg);*/
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: top center;
+        pointer-events:none;
+
+       }
+
+    </style>
+    <link rel="stylesheet" href="slider-3d.css">
+
+</head>
+<body>
+    <div class="banner">
+        <h2>Homestays</h2>
+        <div class="slider" style="--quantity:10">
+        <div class="item" style="--position: 1"><img src="homeStay.jpg" alt=""></div>
+        <div class="item" style="--position: 2"><img src="homeStay2.jpg" alt=""></div>
+        <div class="item" style="--position: 3"><img src="homeStay3.jpg" alt=""></div>
+        <div class="item" style="--position: 4"><img src="homeStay5.jpg" alt=""></div>
+        <div class="item" style="--position: 5"><img src="homestay17.jpg" alt=""></div>
+        <div class="item" style="--position: 6"><img src="homestays11.jpg" alt=""></div>
+        <div class="item" style="--position: 7"><img src="homestays9.jpg" alt=""></div>
+        <div class="item" style="--position: 8"><img src="homestays14.png" alt=""></div>
+        <div class="item" style="--position: 9"><img src="homestays16.png" alt=""></div>
+        <div class="item" style="--position: 10"><img src="homestays19.jpg" alt=""></div>
+
+    <!-- <div class="content">
+        <h1 data-content="Adventure Awaits">Adventure Awaits</h1>
+    </div> -->
+        
+    
+        </div>
+    </div>
+    <section class="signUp-section">
+    <!-- Left Content -->
+    <div class="signUp-content">
+        <h1>Explore Horizons</h1>
+        <p>" Where Your Dream Destination Become Reality "</p>
+    </div>
+
+    <!-- Right Form -->
+    <div class="signUp-container">
+      <form class="signUp-form" id="signUp">
+        <h2>Register</h2>
+        <label for="name">Name</label>
+        <input type="text" id="name" required placeholder="Enter Name">
+
+        <label for="username">Username</label>+
+        <input type="text" id="username" required placeholder="Enter Username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter Password">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required placeholder="Confirm Password">
+
+        <div class="term-condition" >
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to all the statements in terms and services.</label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+
+        <div class="create-account">
+          <p>Already have an account?</p> 
+          <a href="login.html">Login </a>
+        </div>
+      </form>
+    </div>
+  </section>
+  
+</body>
+</html>

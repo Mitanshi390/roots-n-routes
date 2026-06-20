@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stays.css">
+    <link rel="stylesheet" href="guides.css">
+    <script src="stays.js"></script>
+</head>
+<body>
+   <header class="main-header">
+        <nav class="navbar">
+          <li class="left-section logo">
+
+            <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+          </li>
+
+          <li class="mid-section">
+            <ul class="mid-section-row">
+              <li class="item home"><a href="stays.html">Homestays</a></li>
+              <li class="item guide"><a href="guides.html">Guide</a></li>
+              <li class="item adventure"><a href="adventures.html">Adventure</a></li>
+              <li class="item event"><a href="#">Events</a></li>
+              <li class="item offer"><a href="#">Offers</a></li>
+            </ul>
+          </li>
+
+
+          <li class="right-section">
+            <div class="search-bar">
+              <input type="text" placeholder="Search trips, stays, guides...">
+              <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+            <div class="profile-content">
+              <i class="fa-solid fa-user"></i>
+              <div class="menu-bar">
+                <ul class="menu-list">
+                  <li><a href="overview.html">Profile</a></li>
+                  <li><a href="wishlist.html">Bookings</a></li>
+                  <li><a href="login.html">Login</a></li>
+                </ul>
+              </div>
+            </div>
+            <!-- <a href="login.html"><i class="fa-solid fa-right-to-bracket" ></i></a> -->
+          </li>
+          <li class="hamburger" onclick="toggleNav()">&#9776;</li>
+
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="Photos\Capture.PNG" alt="User Avatar">
+            </div>
+            <div class="user-welcome">
+              <h6>Welcome</h6>
+              <a href="login.html">Login/Sign Up</a>
+            </div>
+            <div class="close-menu">
+              <a href="stays.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+            </div>
+          </div>
+          <div class="mobile-menu-container">
+            <div class="menu-heading">
+              <div>Booking</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="stay-category-row">
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-house"></i></div>
+                  <div class="title">
+                    <a href="stays.html"> Stays</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+                  <div class="title">
+                    <a href="adventures.html">Adventures</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="title">
+                    <a href="guides.html">Guide</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+                  <div class="title">
+                    <a href="">More</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Profile</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="profile-link-row">
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="title">
+                    <a href="overview.html">Account</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+                  <div class="title">
+                    <a href="bookings.html">Booking</a>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+                  <div class="title">
+                    <a href="wishlist.html">Wishlist</a>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Contact us</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="contact-details">
+              <h6>Help & Support<h6>
+                  <h6>Feedback & Suggestion<h6>
+            </div>
+          </div>
+        </div>
+
+
+      </header> 
+  <section class="hero-section">
+    <div class="overlay-hero"></div>
+    <div class="container-full hero-page">
+      
+
+      <div class="hero-content">
+        <h1>Plan Your Journey </h1>
+        <a href="index.html">Home / Guide</a>        
+      </div>
+    </div>
+  </section>
+
+  <section class="guides-webpage-section">
+      <div class="main-container">
+        <aside class="category-filter-bar" id="filter-bar">
+          <div class="filter-title">
+            <h2>Filter</h2>
+          </div>
+          <div class="category category-stays">
+            <h3>Stay</h3>
+            <div class="filter-items">
+              <label for="category-stays">
+                <input type="checkbox" name="homestays" id="homestays" />
+                HomeStays
+              </label>
+
+              <label for="category-stays">
+                <input type="checkbox" name="eco-lodges" id="eco-lodges" />
+                Eco-Lodges
+              </label>
+
+              <label for="category-stays">
+                <input
+                  type="checkbox"
+                  name="boutique-hotels"
+                  id="boutique-hotels"
+                />
+                Boutique Hotels
+              </label>
+              <label for="category-stays">
+                <input type="checkbox" name="farmstays" id="farmstays" />
+                Farmstays
+              </label>
+              <label for="category-stays">
+                <input type="checkbox" name="campsites" id="campsites" />
+                Campsites
+              </label>
+              <label for="category-stays">
+                <input
+                  type="checkbox"
+                  name="heritage-home"
+                  id="heritage-home"
+                />
+                Heritage Homes
+              </label>
+            </div>
+          </div>
+
+          <div class="category category-location">
+            <h3>Locations</h3>
+            <div class="filter-items">
+              <label for="category-location">
+                <input type="checkbox" name="almora" id="almora" /> Almora
+              </label>
+              <label for="category-location">
+                <input type="checkbox" name="nanital" id="nanital" /> Nainital
+              </label>
+              <label for="category-location">
+                <input type="checkbox" name="auli" id="auli" /> Auli
+              </label>
+              <label for="category-location">
+                <input type="checkbox" name="gopeshwar" id="gopeshwar" />
+                Gopeshwar
+              </label>
+              <label for="category-location">
+                <input type="checkbox" name="munsiyari" id="munsiyari" />
+                Munsiyari
+              </label>
+            </div>
+          </div>
+
+          <div class="category category-pricing">
+            <h3>Price</h3>
+            <div class="filter-items">
+              <label for="category-pricing">
+                <input
+                  type="checkbox"
+                  name="price-range-low"
+                  id="price-range-low"
+                />Rs. 5000-7000
+              </label>
+              <label for="category-pricing">
+                <input
+                  type="checkbox"
+                  name="price-range-mid"
+                  id="price-range-mid"
+                />Rs. 7000-10000
+              </label>
+              <label for="category-pricing">
+                <input
+                  type="checkbox"
+                  name="price-range-high"
+                  id="price-range-high"
+                />Rs. 10000
+              </label>
+            </div>
+          </div>
+
+          <div class="category category-room-capacity">
+            <h3>Rooms</h3>
+            <div class="filter-items">
+              <label for="category-room-capacity">
+                <input type="checkbox" name="single" id="single" /> Single Room
+              </label>
+              <label for="category-room-capacity">
+                <input type="checkbox" name="double" id="double" /> Double Room
+              </label>
+              <label for="category-room-capacity">
+                <input type="checkbox" name="family" /> Family Room
+              </label>
+              <label for="category-room-capacity">
+                <input type="checkbox" name="dormitory" id="dormitory" />
+                Dormitory
+              </label>
+            </div>
+          </div>
+
+          <div class="category category-offers">
+            <h3>Special Offers</h3>
+            <div class="filter-items">
+              <label>
+                <input type="checkbox" name="offers" id="last-minute" />
+                Last Minute Deals
+              </label>
+              <label>
+                <input type="checkbox" name="offers" id="early-bird" />
+                Early Bird Discounts
+              </label>
+              <label>
+                <input type="checkbox" name="offers" id="special-packages" />
+                Special Packages
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        
+        
+        <!-- Main Content -->
+        <div class="category-content-container">
+          <!-- <section class="stays-section">
+          <h2 class="section-title">Exclusive Stays</h2>
+          <p class="section-subtitle">Luxury meets local warmth — handpicked stays for you.</p> -->
+          <!-- <div class="category-title">
+            <h2 class="section-title">Exclusive Stays</h2>
+          </div> -->
+
+          <div class="sort-container" id="sort-id">
+          <label for="sortOptions" class="sort-label">
+            <i class="fa-solid fa-arrow-up-wide-short"
+              style="color: #16a34a"></i>Sort By:</label>
+          <select id="sortOptions" class="sort-dropdown">
+            <option value="price-low-high">Price: Low to High</option>
+            <option value="price-high-low">Price: High to Low</option>
+            <option value="rating-high-low">Rating: High to Low</option>
+            <option value="Recommendation">Recommendation</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+          </div>
+          <div class="filter-sort-buttons">
+            
+            <button class="open-filter-button"  onclick="openFilter()"><i class="fa-solid fa-sliders" style="color: #fbfdfe;"></i></i> Filter</button>
+            <button class="open-sort-by-button"  onclick="openSort()"><i class="fa-solid fa-arrow-down-wide-short" style="color: #ffffff;"> </i> Sort</button>
+            
+          </div>
+        
+          <div class="slider-stay stays-row">
+            <div class="stays-col">
+              <a href="homestaysListing.html">
+                <div class="stay-card stay-card-bg-1">
+                <div class="stay-inner-card">
+                  <h3>Rustic Hillside</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Almora, Uttarakhand
+                  </p>
+                </div>
+              </div>
+              </a>
+            </div>
+            <div class="stays-col">
+              <a href="homestaysListing.html">
+                <div class="stay-card stay-card-bg-2">
+                <div class="stay-inner-card">
+                  <h3>Paradise</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Valley of Flowers
+                  </p>
+                </div>
+              </div>
+              </a>
+            </div>
+            <div class="stays-col">
+              <a href="homestaysListing.html">
+                <div class="stay-card stay-card-bg-3">
+                <div class="stay-inner-card">
+                  <h3>Mountain Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Auli, Uttarakhand
+                  </p>
+                </div>
+              </div>
+              </a>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-4">
+                <div class="stay-inner-card">
+                  <h3>Forest Escape</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Munsiyari,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-5">
+                <div class="stay-inner-card">
+                  <h3>Himalayan Bliss</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Himalayas,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+          <script
+            type="text/javascript"
+            src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"
+          ></script> -->
+          
+          <div class="stays-row">
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-1">
+                <div class="stay-inner-card">
+                  <h3>Rustic Hillside</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Almora, Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-2">
+                <div class="stay-inner-card">
+                  <h3>Paradise</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Valley of Flowers
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-3">
+                <div class="stay-inner-card">
+                  <h3>Mountain Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Auli, Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-4">
+                <div class="stay-inner-card">
+                  <h3>Forest Escape</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Munsiyari,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-5">
+                <div class="stay-inner-card">
+                  <h3>Himalayan Bliss</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Himalayas,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="stays-page-col stays-col">
+              <div class="stay-card stay-card-bg-6">
+                <div class="stay-inner-card">
+                  <h3>Tranquil Retreat</h3>
+                  <p>
+                    <i class="fa-solid fa-location-dot"></i> Lansdowne,
+                    Uttarakhand
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- </section> -->
+        </div>
+
+        
+      </div>
+    </section>
+
+  <section class="filter-mobile" id="filter-mobile-id">
+    <div class="filter-content">
+      <div class="filter-header">
+        <h4>Filters</h4>
+        <button class="close-btn" onclick="closeFilter()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="filter-body">
+        <div class="filter-categories">
+          <button class="filter-category active" onclick="filterSelection(event, 'stayss')">Stays</button>
+          <button class="filter-category" onclick="filterSelection(event, 'destination')">Destination</button>
+          <button class="filter-category" onclick="filterSelection(event, 'adventure')">Adventure</button>
+          <button class="filter-category" onclick="filterSelection(event, 'price')">Price</button>
+        </div>
+
+        <div class="filter-options">
+          <div class="filter-option stayss active">
+            <label><input type="checkbox" /> Homestays</label>
+            <label><input type="checkbox" /> Hotels</label>
+            <label><input type="checkbox" /> Apartments</label>
+          </div>
+
+          <div class="filter-option destination">
+            <label><input type="checkbox" /> Mountains</label>
+            <label><input type="checkbox" /> Beach</label>
+            <label><input type="checkbox" /> Forest</label>
+          </div>
+
+          <div class="filter-option adventure">
+            <label><input type="checkbox" /> Trekking</label>
+            <label><input type="checkbox" /> Camping</label>
+            <label><input type="checkbox" /> Rafting</label>
+          </div>
+
+          <div class="filter-option price">
+            <label><input type="checkbox" /> $</label>
+            <label><input type="checkbox" /> $$</label>
+            <label><input type="checkbox" /> $$$</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <button class="apply-btn">Apply</button>
+        <button class="cancel-btn" onclick="closeFilter()">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sort-mobile" id="sort-mobile-id">
+    <div class="sort-content">
+      <div class="sort-header">
+        <h4>Sort By</h4>
+        <button class="close-btn" onclick="closeSort()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sort-body">
+        <label><input type="radio" name="sort" /> Price: Low to High</label>
+        <label><input type="radio" name="sort" /> Price: High to Low</label>
+        <label><input type="radio" name="sort" /> Rating: High to Low</label>
+        <label><input type="radio" name="sort" /> Recommendation</label>
+        <label><input type="radio" name="sort" /> Oldest First</label>
+      </div>
+
+      <div class="sort-footer">
+        <button class="apply-btn">Apply</button>
+        <button class="cancel-btn" onclick="closeSort()">Cancel</button>
+      </div>
+    </div>
+  </section>
+    
+    <footer>
+      <div class="container footer-container">
+        <div class="footer-row">
+          <!-- Column 1: Logo + About -->
+          <div class="footer-col footer-logo">
+            <div class="logo-img">
+              <img src="Photos/whitelogo.png" alt="Roots & Routes Logo" />
+            </div>
+            <div class="logo-heading"></div>
+            <div class="logo-content">
+              <p>
+                Roots & Routes connects travelers with authentic local
+                homestays, guides, and experiences, fostering sustainable
+                tourism life changing experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Support -->
+          <div class="footer-col">
+            <h3>Terms & Conditions</h3>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Refund Policy</a>
+            <a href="#">Insurence Policy</a>
+          </div>
+
+          <!-- Column 3: Quick Links + Terms -->
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="#">About Us</a>
+            <a href="#">Services</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+          </div>
+
+          <!-- Column 4: Contact + Newsletter + Social -->
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+            <a href="mailto:support@rootsroutes.com">support@rootsroutes.com</a>
+
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+          <p>© 2025 Roots & Routes. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

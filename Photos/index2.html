@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Animation Fixed</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    :root {
+      --color-dark: #202330;
+      --color-white: #fff;
+    }
+
+    body {
+      background: var(--color-dark);
+      color: white;
+    }
+
+    header {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 44px;
+      margin-bottom: 24px;
+    }
+
+    header p {
+      margin-bottom: 16px;
+    }
+
+    header div {
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    header a {
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .l-cards {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .c-card {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+      background-color: white;
+      color: black;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .c-card__description {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .c-card__tagline {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .c-card__title {
+      font-size: 32px;
+      margin: 10px 0;
+    }
+
+    .c-card__excerpt {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .c-card__cta a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: 1px solid black;
+      text-decoration: none;
+      color: black;
+    }
+
+    .c-card__figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spacer {
+      height: 100vh;
+    }
+  </style>
+
+  <!-- GSAP Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+  <section>
+    <header>
+      <p>Tagline</p>
+      <h1>Short heading goes here</h1>
+      <div>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti architecto exercitationem voluptates? Alias,
+        obcaecati qui suscipit totam provident asperiores temporibus eveniet a.
+      </div>
+    </header>
+
+    <div class="l-cards">
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Zzor / Bass</h1>
+          <div class="c-card__excerpt">
+            Zzor es el bajista de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homestay17.jpg"
+            alt="Zzor" />
+        </figure>
+      </div>
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Zzor / Bass</h1>
+          <div class="c-card__excerpt">
+            Zzor es el bajista de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homestays8.jpg"
+            alt="Zzor" />
+        </figure>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Amón Lopez / Vocals</h1>
+          <div class="c-card__excerpt">
+            Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homeStay.jpg"
+            alt="Amon Lopez" />
+        </figure>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Amón Lopez / Vocals</h1>
+          <div class="c-card__excerpt">
+            Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homestays11.jpg"
+            alt="Amon Lopez" />
+        </figure>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Amón Lopez / Vocals</h1>
+          <div class="c-card__excerpt">
+            Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homestasy9.jpg"
+            alt="Amon Lopez" />
+        </figure>
+      </div>
+
+      <div class="c-card">
+        <div class="c-card__description">
+          <div class="c-card__tagline">Amon The Sign</div>
+          <h1 class="c-card__title">Amón Lopez / Vocals</h1>
+          <div class="c-card__excerpt">
+            Amon Lopez es la voz masculina de la banda de Darkwave española: Amon The sign
+          </div>
+          <div class="c-card__cta">
+            <a href="#" target="_blank">Escuchar en Youtube</a>
+          </div>
+        </div>
+        <figure class="c-card__figure">
+          <img
+            src="homestays19.jpg"
+            alt="Amon Lopez" />
+        </figure>
+      </div>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <script>
+    // Register plugin
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Seleccionar todas las tarjetas y definir la distancia de stick
+const cards = gsap.utils.toArray(".c-card");
+const lastCardIndex = cards.length - 1;
+
+// Crear el ScrollTrigger para la primera y última tarjeta
+const firstCardST = ScrollTrigger.create({
+  trigger: cards[1],
+  start: "center center"
+});
+
+const lastCardST = ScrollTrigger.create({
+  trigger: cards[cards.length - 1],
+  start: "center center"
+});
+
+// Iterar sobre cada tarjeta
+cards.forEach((card, index) => {
+  const scale = index === lastCardIndex ? 1 : 0.5;
+  const scaleDown = gsap.to(card, {
+    scale: scale,
+  });
+
+  ScrollTrigger.create({
+    trigger: card,
+    start: "top top",
+    end: () => lastCardST.start,
+    pin: true,
+    pinSpacing: false,
+    scrub: 0.5,
+    ease: "none",
+    animation: scaleDown,
+    toggleActions: "restart none none reverse"
+  });
+});
+  </script>
+</body>
+</html>

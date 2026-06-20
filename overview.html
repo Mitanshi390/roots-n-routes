@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="overview.css">
+  <style>
+    
+    
+  </style>
+</head>
+
+<body>
+
+  <section class="hero-section">
+    <div class="container-full hero-page">
+      <header class="main-header">
+        <nav class="navbar">
+          <div class="left-section logo">
+
+            <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+          </div>
+
+          <div class="mid-section">
+            <div class="mid-section-row">
+              <div class="item home"><a href="stays.html">Homestays</a></div>
+              <div class="item guide"><a href="guides.html">Guide</a></div>
+              <div class="item adventure"><a href="adventures.html">Adventure</a></div>
+              <div class="item event"><a href="#">Events</a></div>
+              <div class="item offer"><a href="#">Offers</a></div>
+            </div>
+          </div>
+
+
+          <div class="right-section">
+            <div class="search-bar">
+              <input type="text" placeholder="Search trips, stays, guides...">
+              <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+            <a href="#"><i class="fa-solid fa-user"></i></a>
+            <div class="menu-bar">
+              <ul class="menu-list">
+                <li><a href="">Account</a></li>
+                <li><a href="">Account</a></li>
+                <li><a href="">Account</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="hamburger" onclick="toggleNav()">&#9776;</div>
+
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="Photos\Capture.PNG" alt="User Avatar">
+            </div>
+            <div class="user-welcome">
+              <h6>Welcome</h6>
+              <a href="login.html">Login/Sign Up</a>
+            </div>
+            <div class="close-menu">
+              <a href="homestayDetail.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+            </div>
+          </div>
+          <div class="mobile-menu-container">
+            <div class="menu-heading">
+              <div>Booking</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="stay-category-row">
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-house"></i></div>
+                  <div class="title">
+                    <a href="stays.html"> Stays</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+                  <div class="title">
+                    <a href="adventures.html">Adventures</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="title">
+                    <a href="guide.html">Guide</a>
+                  </div>
+                </div>
+                <div class="stay-category">
+                  <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+                  <div class="title">
+                    <a href="">More</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-heading">
+              <div>Profile</div>
+              <div class="separator-line"></div>
+            </div>
+            <div class="menu-section">
+              <div class="profile-link-row">
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-user"></i></div>
+                  <div class="title">
+                    <h6>My Account</h6>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+                  <div class="title">
+                    <h6>My Bookings</h6>
+                  </div>
+                </div>
+                <div class="profile-link">
+                  <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+                  <div class="title">
+                    <h6>My Wallet</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </header>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="dashboard-container">
+      <!--Left side-->
+      <div class="dashboard-menu">
+        <div class="menu-items active">
+          
+          <button class="menu-btn" onclick="">
+            <span><img src="Photos/squares.png" alt=""></span><a href="profile-overview.html">My Profile</a>
+          </button>
+          <div class="separator-line"></div>
+          <button class="menu-btn" onclick="">
+            <span><img src="Photos/squares.png" alt=""></span><a href="booking.html">My Bookings</a>
+          </button>
+          <div class="separator-line"></div>
+          <button class="menu-btn">
+            <span><img src="Photos/squares.png" alt=""></span><a href="payment-overview.html">My Payments</a>
+          </button>
+          <div class="separator-line"></div>
+          <button class="menu-btn">
+            <span><img src="Photos/squares.png" alt=""></span><a href="setting.html">Setting</a> 
+          </button>
+          <div class="separator-line"></div>
+          <button class="menu-btn">
+            <span><img src="Photos/squares.png" alt=""></span><a href="">Log Out</a>
+          </button>
+        </div>
+      </div>
+      <!--right section-->
+      <div class="menu-container">
+        <div class="menu-option profile">
+          <div class="user-image-container">
+            <div class="user-content">
+              <div class="user-icon">
+              <span class="user123">M</span>
+            </div>
+            <div class="user-details">
+              <h5>Mitanshi</h5>
+
+              <p>mitanshi444@gmail.com</p>
+              <p>XXX XXX XXXX</p>
+            </div>
+            </div>
+
+            <a href="profile-overview.html" class="edit-profile-btn">Edit Profile</a>
+
+
+          </div>
+
+
+          
+        </div>
+        <div class="menu-option overview">
+          <div class="overview-row">
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Booking</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Wishlist</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Profile</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Payments</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Wallets</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+            <div class="overview-col">
+              <div class="overview-card">
+                <img src="Photos/ferris-wheel (1).png" alt="">
+                <h6>My Booking</h6>
+                <p>your recent bookings</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>

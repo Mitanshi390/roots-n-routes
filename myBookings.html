@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="myBookings.css">
+  <script src="bookings.js"></script>
+
+
+
+
+</head>
+
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <div class="left-section logo">
+
+        <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+      </div>
+
+      <div class="mid-section">
+        <div class="mid-section-row">
+          <div class="item home"><a href="stays.html">Homestays</a></div>
+          <div class="item guide"><a href="guides.html">Guide</a></div>
+          <div class="item adventure"><a href="adventures.html">Adventure</a></div>
+          <div class="item event"><a href="#">Events</a></div>
+          <div class="item offer"><a href="#">Offers</a></div>
+        </div>
+      </div>
+
+
+      <div class="right-section">
+        <div class="search-bar">
+          <input type="text" placeholder="Search trips, stays, guides...">
+          <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+        <div class="profile-content">
+          <a href="profile.html"><i class="fa-solid fa-user"></i></a>
+          <div class="menu-bar">
+            <ul class="menu-list">
+              <li><a href="#" id=""><span id="displayName"></span></a></li>
+              <li><a href="overview.html">Profile</a></li>
+              <li><a href="myBookings.html">Bookings</a></li>
+              <li><a href="login.html" id="loginStatus">Login</a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- <a href="login.html"><i class="fa-solid fa-right-to-bracket" ></i></a> -->
+      </div>
+      <div class="hamburger" onclick="toggleNav()">&#9776;</div>
+
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="user-profile">
+        <div class="user-avatar">
+          <img src="Photos\Capture.PNG" alt="User Avatar">
+        </div>
+        <div class="user-welcome">
+          <h6>Welcome</h6>
+          <a href="login.html">Login/Sign Up</a>
+        </div>
+        <div class="close-menu">
+          <a href="index.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+        </div>
+      </div>
+      <div class="mobile-menu-container">
+        <div class="menu-heading">
+          <div>Booking</div>
+          <div class="separator-line"></div>
+        </div>
+        <div class="menu-section">
+          <div class="stay-category-row">
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-house"></i></div>
+              <div class="title">
+                <a href="stays.html"> Stays</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+              <div class="title">
+                <a href="adventures.html">Adventures</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="title">
+                <a href="guide.html">Guide</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+              <div class="title">
+                <a href="">More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-heading">
+          <div>Profile</div>
+          <div class="separator-line"></div>
+        </div>
+        <div class="menu-section">
+          <div class="profile-link-row">
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-user"></i></div>
+              <div class="title">
+                <h6>My Account</h6>
+              </div>
+            </div>
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+              <div class="title">
+                <h6>My Bookings</h6>
+              </div>
+            </div>
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+              <div class="title">
+                <h6>My Wallet</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </header>
+
+  <section class="container myBookingSection">
+    <h4 class="page-title">My Bookings</h4>
+
+    <div id="myBookingsContainer" class="bookings-grid">
+      
+      
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-row">
+
+        <!-- Column 1: Logo + About -->
+        <div class="footer-col footer-logo">
+          <div class="logo-img">
+            <img src="Photos/whitelogo.png" alt="Roots & Routes Logo">
+          </div>
+          <div class="logo-content">
+            <p>
+              Roots & Routes connects travelers with authentic local homestays, guides, and experiences, fostering
+              sustainable tourism life changing experience.
+            </p>
+          </div>
+        </div>
+
+
+        <!-- Column 2: Support -->
+        <div class="footer-col">
+          <h3>Terms & Conditions</h3>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Insurence Policy</a>
+
+        </div>
+
+        <!-- Column 3: Quick Links + Terms -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+
+
+        </div>
+
+        <!-- Column 4: Contact + Newsletter + Social -->
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="mailto:support@rootsroutes.com">support@rootsroutes.com</a>
+
+
+
+
+
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 Roots & Routes. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="myBookings.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

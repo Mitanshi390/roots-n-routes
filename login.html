@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  
+  <section class="login-section">
+    <div class="login-content">
+        <h1>Explore Horizons</h1>
+        <p>" Where Your Dream Destination Become Reality "</p>
+    </div>
+
+    <div class="login-container">
+      <form class="login-form" id="login">
+        <h2>Welcome Back</h2>
+        <label for="email">Email</label>
+        <input type="text" id="email" required placeholder="Enter Email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter Password"><i class="fa-regular fa-eye-slash"  id="eyeIcon"></i>
+
+        <a href="#">Forgot password?</a>
+
+        <!-- <div class="term-condition" style="margin: 10px 0;">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to all the statements in terms and services.</label>
+        </div> -->
+
+        <button type="submit">Log In</button>
+
+        <div class="create-account">
+          <p>Don't have an account?</p> 
+          <a href="signUp.html">Sign Up</a>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    
+    document.getElementById('eyeIcon').addEventListener('click',function(){
+    const passwordInput =document.getElementById('password');
+    const eyeIcon=document.getElementById('eyeIcon'); 
+      if(passwordInput.type==='password'){
+        passwordInput.type='text';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }else{
+      passwordInput.type='password';
+      eyeIcon.classList.remove('fa-eye');
+      eyeIcon.classList.add('fa-eye-slash');
+      }
+   
+    });
+    
+
+    document.getElementById("login").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  var email = document.getElementById("email").value;
+  var password = document.getElementById("password").value;
+
+    
+  let localData = JSON.parse(localStorage.getItem("users")) || [];
+
+  let foundUser = localData.find(user => user.email === email);
+
+  if (foundUser) {
+    if (foundUser.password === password) {
+      localStorage.setItem("loggedInUser", JSON.stringify(foundUser));
+      
+      alert("Login successful!");
+      window.location.href = "index.html";
+    } else {
+      alert("Incorrect password!");
+    }
+  } else {
+    alert("User does not exist. Please sign up first.");
+    window.location.href = "signUp.html";
+  }
+});
+
+    
+  </script>
+  
+</body>
+</html>

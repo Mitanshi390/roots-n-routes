@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roots-Routes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+  <!-- <header class="main-header header-animation"> -->
+  <header class="main-header ">
+
+    <nav class="navbar">
+      <li class="left-section logo nav-item">
+
+        <a href="index.html"><img src="Photos/whitelogo.png" alt="logo"></a>
+
+
+      </li>
+
+      <li class="mid-section ">
+        <ul class="mid-section-row nav-item">
+          <li class="item home"><a href="stays.html">Homestays</a></li>
+          <li class="item guide"><a href="guides.html">Guide</a></li>
+          <li class="item adventure"><a href="adventures.html">Adventure</a></li>
+          <li class="item event"><a href="#">Events</a></li>
+          <li class="item offer"><a href="#">Offers</a></li>
+        </ul>
+      </li>
+
+
+      <li class="right-section nav-item">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search trips, stays, guides...">
+          <button><i class="fa-solid fa-magnifying-glass" id="toSearch"></i></button>
+        </div>
+
+        <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+        <div class="profile-content">
+          <i class="fa-solid fa-user"></i>
+          <div class="menu-bar">
+            <ul class="menu-list">
+              <!-- <li><a >hi ,<span id="displayName"> </span>!</a></li> -->
+              <li><a href="#" id=""><span id="displayName"></span></a></li>
+              <li><a href="overview.html">Profile</a></li>
+              <li><a href="myBookings.html">Bookings</a></li>
+              <li><a href="login.html" id="loginStatus">Login</a></li>
+            </ul>
+          </div>
+
+
+
+        </div>
+        <!-- <a href="login.html"><i class="fa-solid fa-right-to-bracket" ></i></a> -->
+      </li>
+      <li class="hamburger" onclick="toggleNav()">&#9776; </li>
+
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="user-profile">
+        <div class="user-avatar">
+          <img src="Photos\Capture.PNG" alt="User Avatar">
+        </div>
+        <div class="user-welcome">
+          <h6>Welcome</h6>
+          <a href="login.html">Login/Sign Up</a>
+        </div>
+        <div class="close-menu">
+          <a href="index.html" onclick="closeMenu()"><i class="fa-solid fa-times"></i></a>
+        </div>
+      </div>
+      <div class="mobile-menu-container">
+        <div class="menu-heading">
+          <div>Booking</div>
+          <div class="separator-line"></div>
+        </div>
+        <div class="menu-section">
+          <div class="stay-category-row">
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-house"></i></div>
+              <div class="title">
+                <a href="stays.html"> Stays</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-person-hiking"></i></div>
+              <div class="title">
+                <a href="adventures.html">Adventures</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="title">
+                <a href="guides.html">Guide</a>
+              </div>
+            </div>
+            <div class="stay-category">
+              <div class="icon"><i class="fa-solid fa-hotel"></i></div>
+              <div class="title">
+                <a href="">More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-heading">
+          <div>Profile</div>
+          <div class="separator-line"></div>
+        </div>
+        <div class="menu-section">
+          <div class="profile-link-row">
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-user"></i></div>
+              <div class="title">
+                <a href="overview.html">Account</a>
+              </div>
+            </div>
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-bookmark"></i></div>
+              <div class="title">
+                <a href="bookings.html">Booking</a>
+              </div>
+            </div>
+            <div class="profile-link">
+              <div class="icon"><i class="fa-solid fa-wallet"></i></div>
+              <div class="title">
+                <a href="wishlist.html">Wishlist</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-heading">
+          <div>Contact us</div>
+          <div class="separator-line"></div>
+        </div>
+        <div class="contact-details">
+          <h6>Help & Support<h6>
+              <h6>Feedback & Suggestion<h6>
+        </div>
+      </div>
+    </div>
+
+
+  </header>
+  <!-- <section class="hero-section hero-section-bg"> -->
+  <section class="hero-section">
+
+    <div class="overlay-hero"></div>
+    <div class="container-full hero-page">
+
+
+      <div class="hero-content">
+        <h1>Explore Your Next Homestay </h1>
+        <p>"Discover stays, guides, and thrilling activities"</p>
+        <a class="btn-primary" href="#homestays-sections">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="homestays-section" id="homestays-sections">
+
+
+    <div class="container homestays">
+      <h2 class="section-title">Our Homestays</h2>
+      <p class="section-subtitle">Handpicked stays with comfort, culture, and local warmth.</p>
+
+      <div class="row homestays-row" id="homestayContainer">
+
+
+      </div>
+    </div>
+    <script src="homestayCards.js"></script>
+  </section>
+
+  <section class="homestays-slider-section">
+    <div class="container-full slider-container">
+      <div class="slider">
+        <div class="col">
+          <div class="frame frame-bg-1"></div>
+        </div>
+        <div class="col">
+          <div class="frame frame-bg-2"></div>
+        </div>
+        <div class="col">
+          <div class="frame frame-bg-3"></div>
+        </div>
+        <div class="col">
+          <div class="frame frame-bg-4"></div>
+        </div>
+        <div class="col">
+          <div class="frame frame-bg-5"></div>
+        </div>
+        <div class="col">
+          <div class="frame frame-bg-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="slider.js" defer></script>
+
+
+
+
+
+  <section class="stays-section" id="stays-sections">
+    <div class="container stays">
+      <h2 class="section-title">Exclusive Stays</h2>
+      <p class="section-subtitle">Luxury meets local warmth — handpicked stays for you.</p>
+
+      <div class="row stays-row">
+
+
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-1" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Rustic Hillside </h3>
+              <p><i class="fa-solid fa-location-dot"></i> Almora, Uttarakhand</p>
+            </div>
+          </a>
+
+        </div>
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-2" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Paradise</h3>
+              <p><i class="fa-solid fa-location-dot"></i> Valley of Flowers</p>
+
+            </div>
+          </a>
+        </div>
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-3" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Mountain Retreat</h3>
+              <p><i class="fa-solid fa-location-dot"></i> Auli, Uttarakhand</p>
+
+            </div>
+          </a>
+        </div>
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-4" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Mountain Retreat</h3>
+              <p><i class="fa-solid fa-location-dot"></i> Munsiyari, Uttarakhand</p>
+
+            </div>
+          </a>
+        </div>
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-5" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Paradise</h3>
+              <p><i class="fa-solid fa-location-dot"></i> Himalayan, Uttarakhand</p>
+
+            </div>
+
+          </a>
+        </div>
+        <div class="stays-col">
+          <a class="stay-card stay-card-bg-6" href="homestayDetail.html">
+            <div class="stay-inner-card">
+              <h3>Mountain Retreat</h3>
+              <p><i class="fa-solid fa-location-dot"></i> Lansdowne, Uttarakhand</p>
+
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="creative-section">
+
+
+    <div class="creative-slider">
+      <div class="creative-head ">
+        <div class="section-content">
+          <h2 class="section-title">Escape the Ordinary </h2>
+          <p class="section-subtitle">Discover unique stays and local experiences that tell a story.</p>
+        </div>
+        <div class="controls">
+          <button id="prev-btn" class="nav-btn" aria-label="Prev">‹</button>
+          <button id="next-btn" class="nav-btn" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="track" id="track">
+
+        <article class="project-card project-card-1" active>
+
+          <div class="project-card__content">
+            <!-- <img class="project-card__thumb" src="https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-designer.webp?w=480" alt=""> -->
+            <div class="content_detail">
+              <h3 class="project-card__title">Homestays</h3>
+              <p class="project-card__desc">Tools that work like you do.</p>
+              <button class="project-card__btn">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-card-2">
+          <!-- <img class="project-card__bg" src="Photos/homestays7.jpg" alt=""> -->
+          <div class="project-card__content">
+            <!-- <img class="project-card__thumb" src="https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-marketer.webp?w=480" alt=""> -->
+            <div class="content_detail">
+              <h3 class="project-card__title">Heritage Stays</h3>
+              <p class="project-card__desc">Create faster, explore new possibilities.</p>
+              <button class="project-card__btn">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-card-3">
+          <!-- <img class="project-card__bg" src="Photos/homeStay3.jpg" alt=""> -->
+          <div class="project-card__content">
+            <!-- <img class="project-card__thumb" src="https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-film.webp?w=480" alt=""> -->
+            <div class="content_detail">
+              <h3 class="project-card__title">Eco-Friendly Retreats</h3>
+              <p class="project-card__desc">From concept to cut, faster.</p>
+              <button class="project-card__btn">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-card-4">
+          <!-- <img class="project-card__bg" src="Photos/homestays8.jpg" alt=""> -->
+          <div class="project-card__content">
+            <!-- <img class="project-card__thumb" src="https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-content.webp?w=480" alt=""> -->
+            <div class="content_detail">
+              <h3 class="project-card__title">Artist Residencies</h3>
+              <p class="project-card__desc">Make scroll-stopping content, easily.</p>
+              <button class="project-card__btn">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-card-5">
+          <!-- <img class="project-card__bg" src="Photos/homestay17.jpg" alt=""> -->
+          <div class="project-card__content">
+            <!-- <img class="project-card__thumb" src="https://cdn-front.freepik.com/home/anon-rvmp/professionals/img-art.webp?w=480" alt=""> -->
+            <div class="content_detail">
+              <h3 class="project-card__title">Mountain Retreats</h3>
+              <p class="project-card__desc">Creative control at every stage.</p>
+              <button class="project-card__btn">Details</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </section>
+  <script>
+
+    (() => {
+      const track = document.getElementById("track");
+      const wrap = track.parentElement;
+      const cards = Array.from(track.children);
+      const prev = document.getElementById("prev-btn");
+      const next = document.getElementById("next-btn");
+      const dotsBox = document.getElementById("dots");
+
+      const isMobile = () => matchMedia("(max-width:767px)").matches;
+
+      cards.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.onclick = () => activate(i, true);
+        dotsBox.appendChild(dot);
+      });
+      const dots = Array.from(dotsBox.children);
+
+      let current = 0;
+
+      function center(i) {
+        const card = cards[i];
+        const axis = isMobile() ? "top" : "left";
+        const size = isMobile() ? "clientHeight" : "clientWidth";
+        const start = isMobile() ? card.offsetTop : card.offsetLeft;
+        wrap.scrollTo({
+          [axis]: start - (wrap[size] / 2 - card[size] / 2),
+          behavior: "smooth"
+        });
+      }
+
+      function toggleUI(i) {
+        cards.forEach((c, k) => c.toggleAttribute("active", k === i));
+        dots.forEach((d, k) => d.classList.toggle("active", k === i));
+        prev.disabled = i === 0;
+        next.disabled = i === cards.length - 1;
+      }
+
+      function activate(i, scroll) {
+        if (i === current) return;
+        current = i;
+        toggleUI(i);
+        if (scroll) center(i);
+      }
+
+      function go(step) {
+        activate(Math.min(Math.max(current + step, 0), cards.length - 1), true);
+      }
+
+      prev.onclick = () => go(-1);
+      next.onclick = () => go(1);
+
+      addEventListener(
+        "keydown",
+        (e) => {
+          if (["ArrowRight", "ArrowDown"].includes(e.key)) go(1);
+          if (["ArrowLeft", "ArrowUp"].includes(e.key)) go(-1);
+        },
+        { passive: true }
+      );
+
+      cards.forEach((card, i) => {
+        card.addEventListener(
+          "mouseenter",
+          () => matchMedia("(hover:hover)").matches && activate(i, true)
+        );
+        card.addEventListener("click", () => activate(i, true));
+      });
+
+      let sx = 0,
+        sy = 0;
+      track.addEventListener(
+        "touchstart",
+        (e) => {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      track.addEventListener(
+        "touchend",
+        (e) => {
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (isMobile() ? Math.abs(dy) > 60 : Math.abs(dx) > 60)
+            go((isMobile() ? dy : dx) > 0 ? -1 : 1);
+        },
+        { passive: true }
+      );
+      if (window.matchMedia("(max-width:767px)").matches) dotsBox.hidden = true;
+
+      addEventListener("resize", () => center(current));
+
+      toggleUI(0);
+      center(0);
+    })();
+
+  </script>
+
+  <section class="adventure-activities-section">
+    <div class="container activities">
+      <h2 class="section-title">Adventure Awaits</h2>
+      <p class="section-subtitle">“From trekking the Himalayas to rafting the Amazon, discover authentic adventures
+        powered by local guides and homestays.”</p>
+
+      <div class="row activities-row">
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-1">
+            <div class="overlay">
+              <h3>Trekking</h3>
+              <p>Conquer breathtaking mountain trails.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-2">
+            <div class="overlay">
+              <h3>Rafting</h3>
+              <p>Ride the wild rapids fearlessly.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-3">
+            <div class="overlay">
+              <h3>Scuba Diving</h3>
+              <p>Explore the vibrant marine life beneath.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-4">
+            <div class="overlay">
+              <h3>Camel Safari</h3>
+              <p>Traverse golden deserts the traditional way.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-5">
+            <div class="overlay">
+              <h3>Paragliding</h3>
+              <p>Soar high and feel the freedom in the skies.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-col">
+          <div class="activity-card activity-card-bg-6">
+            <div class="overlay">
+              <h3>Horse Riding</h3>
+              <p>Gallop through nature trails and rural paths.</p>
+              <button onclick="goToAdventure()" class="btn-activity">Explore</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-row">
+
+        <!-- Column 1: Logo + About -->
+        <div class="footer-col footer-logo">
+          <div class="logo-img">
+            <img src="Photos/whitelogo.png" alt="Roots & Routes Logo">
+          </div>
+          <div class="logo-content">
+            <p>
+              Roots & Routes connects travelers with authentic local homestays, guides, and experiences, fostering
+              sustainable tourism life changing experience.
+            </p>
+          </div>
+        </div>
+
+
+        <!-- Column 2: Support -->
+        <div class="footer-col">
+          <h3>Terms & Conditions</h3>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Insurence Policy</a>
+
+        </div>
+
+        <!-- Column 3: Quick Links + Terms -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+
+
+        </div>
+
+        <!-- Column 4: Contact + Newsletter + Social -->
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="mailto:support@rootsroutes.com">support@rootsroutes.com</a>
+
+
+
+
+
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 Roots & Routes. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*add to wishlist
+
+    const heartIcons=document.querySelectorAll('.heartIcon');
+    heartIcons.forEach(icon=>{
+      icon.addEventListener('click',function(){
+        if(){
+
+        } 
+      })
+    })
+    */
+
+
+
+
+
+    function goToAdventure() {
+      location.replace("adventures.html")
+    }
+  </script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

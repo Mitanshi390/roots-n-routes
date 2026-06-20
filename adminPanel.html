@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adminPanel.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <li class="left-section logo">
+                <a href="index.html">
+                    <img src="Photos/whitelogo.png" alt="Logo">
+                </a>
+            </li>
+
+            <li class="right-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search trips, stays, guides...">
+                    <button><i class="fa-solid fa-magnifying-glass" id="toSearch"></i></button>
+                </div>
+            </li>
+            <li class="navbar-right">
+                <button class="icon-btn"><i class="fa-regular fa-envelope"></i></button>
+                <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn"><i class="fa-regular fa-user"></i></button>
+            </li>
+        </nav>
+    </header>
+                         
+
+    <section class="admin-layout">
+
+        <aside class="sidebar">
+            <h6 class="sidebar-title">Dashboard</h6>
+            <ul class="sidebar-menu">
+                <li><a href="adminPanel.html">Homestays</a></li>
+                <li><a href="adminBooking.html">Bookings</a></li>
+                <li><a href="#">Users</a></li>
+                <li><a href="#">Payments</a></li>
+                <li><a href="#">Reviews</a></li>
+            </ul>
+
+            <h6 class="sidebar-title">Account</h6>
+            <ul class="sidebar-menu">
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </aside>
+
+
+        <main class="dashboard-content">
+
+            <section class="overview-cards">
+                <div class="card">
+                    <h4>Total Homestays</h4>
+                    <p id="total-homestays" class="card-number"></p>
+                    <i class="fa-solid fa-house card-icon"></i>
+                    <h5 id="homestayCount"></h5>
+                    
+                </div>
+
+                <div class="card">
+                    <h4>Total Bookings</h4>
+                    <p id="total-bookings" class="card-number"></p>
+                    <i class="fa-solid fa-calendar-check card-icon"></i>
+                    <h5 id="bookingsCount"></h5>
+
+                </div>
+
+                <div class="card">
+                    <h4>Total Users</h4>
+                    <p id="total-users" class="card-number"></p>
+                    <i class="fa-solid fa-users card-icon"></i>
+                    <h5 id="usersCount"></h5>
+
+                </div>
+
+                
+            </section>
+
+            <section class="dashboard-table-section">
+
+                
+                    <h2>Homestays List</h2>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Homestay</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Price (₹)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="homestays-info">
+
+
+
+                        </tbody>
+                    </table>
+
+
+            </section>
+
+                <div id="addHomestay" class="homestays hidden">
+
+                    <div class="homestays-content">
+                        <div class="close-menu">
+                            <i class="fa-solid fa-times" id="close"></i></a>
+                        </div>
+
+
+                        <form id="addHomestayForm" class="homestays-form">
+
+                            <h2>Homestays</h2>
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required placeholder="Enter homestay name">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" required placeholder="Enter location">
+                            <label for="image">Image</label>
+                            <input type="file" name="" id="image" required>
+                            <span class="error error1" id="imgError" required></span>
+                            <div class="" style="display: flex;gap:30px;">
+                                <div>
+                                    <label>Type</label>
+                                    <select id="type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Villa">Villa</option>
+                                        <option value="Cottage">Cottage</option>
+                                        <option value="Beach House">Beach House</option>
+                                        <option value="Resort">Resort</option>
+                                        <option value="Homestay">Homestay</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>Badge</label>
+                                    <select id="badge" required>
+                                        <option value="">Select</option>
+                                        <option value="new">New</option>
+                                        <option value="recommended">Recommended</option>
+                                        <option value="popular">Popular</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            <label>Rating</label>
+                            <input type="float" id="rating" required placeholder="Enter rating">
+                            <label>Price Per Night (₹)</label>
+                            <input type="number" id="price" required placeholder="Enter price">
+
+
+                            <button type="submit" class="submit-btn">Save </button>
+
+                        </form>
+                    </div>
+
+                </div>
+
+        </main>
+
+
+        <button class="add-homestay-btn" id="addhomestayInfo">
+            <i class="fa-solid fa-plus"></i> Add Homestay
+        </button>
+
+    </section>
+    <!--
+<script>
+
+document.getElementById("addHomestayForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    //adding homestays details into local storage
+    const name = document.getElementById("name").value;
+    const location = document.getElementById("location").value;
+    const img= document.getElementById("image").value;
+    const type = document.getElementById("type").value;
+    const price = document.getElementById("price").value;
+    const badge= document.getElementById("badge").value;
+    const id = "H-" + Date.now();
+
+    let localData = JSON.parse(localStorage.getItem("homestays")) || [];
+
+    let homestayExist = localData.find((item) => item.name === name);
+
+    if (homestayExist) {
+        alert("Homestay already exists!");
+        return;   
+    }
+
+    const homestay = { id, name, img, location, type, badge, price };
+
+    localData.push(homestay);
+    localStorage.setItem("homestays", JSON.stringify(localData));
+
+    alert("Homestay Saved Successfully!");
+    
+});
+
+
+    //display add homestay details
+    document.getElementById('addhomestayInfo').addEventListener('click',function(){
+    const addHomestay = document.getElementById('addHomestay');
+    addHomestay.style.display = 'flex'; // This line displays the container
+});
+//close the form
+   document.getElementById('close').addEventListener('click', function() {
+    return window.location.href = 'adminPanel.html';
+});
+//fetch data from the local storage and display in the webpage
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    //close the form
+   
+    const tbody = document.getElementById("homestays-info");
+    const stored = localStorage.getItem("homestays");
+
+    if (stored) {
+        const homestays = JSON.parse(localStorage.getItem("homestays"));
+        console.log(homestays);
+        tbody.innerHTML = "";
+
+        homestays.forEach(home => {
+            let row = `
+                <tr data-id="${home.id}">
+                    <td>${home.id}</td>
+                    <td>${home.name}</td>
+                    <td>${home.location}</td>
+                    <td>${home.type}</td>
+                    <td>₹${home.price}</td>
+                    <td>
+                        <i class="fa-solid fa-pen-to-square action-btn action-edit"></i>
+                        <i class="fa-solid fa-trash action-btn action-delete"></i>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+});
+document.getElementById('homestays-info').addEventListener('click', function(event) {
+
+    let target = event.target;
+    let row = target.closest("tr");
+    if (!row) return;
+
+    let id = row.dataset.id;
+
+    let homestays = JSON.parse(localStorage.getItem('homestays')) || [];
+    
+    // DELETE
+    if (target.classList.contains("action-delete")) {
+
+        let index = homestays.findIndex(h => h.id == id);
+
+        if (index !== -1) {
+            homestays.splice(index, 1);
+            localStorage.setItem("homestays", JSON.stringify(homestays));
+            row.remove();
+        }
+
+        return;
+    }
+
+    // EDIT
+    if (event.target.classList.contains("action-edit")) {
+
+        let home = homestays[index];
+
+        document.getElementById("name").value = home.name;
+        document.getElementById("location").value = home.location;
+        document.getElementById("type").value = home.type;
+        document.getElementById("price").value = home.price;
+        document.getElementById("badge").value = home.badge;
+
+        localStorage.setItem("editIndex", index);
+
+        document.getElementById("addHomestay").classList.remove("hidden");
+    }
+});
+
+    
+
+    
+    
+
+
+
+
+
+
+
+</script>-->
+    <script src="adminPanel.js"></script>
+</body>
+
+</html>

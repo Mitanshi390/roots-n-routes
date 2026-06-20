@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="signUp.css">
+</head>
+<body>
+    
+    <section class="signUp-section">
+    <!-- Left Content -->
+    <div class="signUp-content">
+        <h1>Explore Horizons</h1>
+        <p>" Where Your Dream Destination Become Reality "</p>
+    </div>
+
+    <!-- Right Form -->
+    <div class="signUp-container">
+      <form class="signUp-form" id="signUp">
+        <h2>Register</h2>
+        
+        <label for="username">Username</label>
+        <input type="text" id="username" required placeholder="Enter Username">
+        <span class="error error1" id="usernameError"></span>
+
+        <label for="email">Email</label>
+        <input type="text" id="email" required placeholder="Enter Email">
+        <span class="error error2" id="emailError"></span>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter Password"><i class="fa-regular fa-eye-slash eyeIcon" data-target="password" id="eyeIcon1"></i>
+        <span class="error error3" id="passwordError"></span>
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required placeholder="Confirm Password"><i class="fa-regular fa-eye-slash eyeIcon" data-target="confirmPassword" id="eyeIcon2"></i>
+        <span class="error error4" id="confirmedPasswordError"></span>
+        <div class="term-condition" >
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to all the statements in terms and services.</label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+
+        <div class="create-account">
+          <p>Already have an account?</p> 
+          <a href="login.html">Login </a> <span> /<a href="adminLogin.html">Admin</a></span>
+        </div>
+      </form>
+    </div>
+  </section>
+  <script>
+    //sign up form 
+    /* document
+    .getElementById("signUp")
+    .addEventListener("submit",function(event){
+      event.preventDefault();
+      var name=document.getElementById("name").value;
+      var username=document.getElementById("username").value;
+      var password=document.getElementById("password").value;
+      var confirmPassword=document.getElementById("confirmPassword").value;
+      if(password!==confirmPassword){
+        alert("Password do not match");
+        return;
+      }
+      const user={
+        name:name,
+        username:username,
+        password:password,
+        
+      };
+      localStorage.setItem(username,JSON.stringify(user));
+      alert("Registeration Successful! Please Login.");
+      window.location.href="login.html";
+    }); */
+
+  
+
+
+// validating username, password and email using regex
+
+
+
+//password and confirm password visibility 
+/*  document.getElementById('eyeIcon1').addEventListener('click',function(){
+    const passwordInput =document.getElementById('password');
+    const eyeIcon=document.getElementById('eyeIcon1'); 
+      if(passwordInput.type==='password'){
+        passwordInput.type='text';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }else{
+      passwordInput.type='password';
+      eyeIcon.classList.remove('fa-eye');
+      eyeIcon.classList.add('fa-eye-slash');
+      }
+   
+    });
+  document.getElementById('eyeIcon2').addEventListener('click',function(){
+    const passwordInput =document.getElementById('confirmPassword');
+    const eyeIcon=document.getElementById('eyeIcon2'); 
+      if(passwordInput.type==='password'){
+        passwordInput.type='text';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }else{
+      passwordInput.type='password';
+      eyeIcon.classList.remove('fa-eye');
+      eyeIcon.classList.add('fa-eye-slash');
+      }
+   
+    });  
+
+    
+  
+*/
+    const eyeIcons=document.querySelectorAll('.eyeIcon');
+  eyeIcons.forEach(icon=>{
+    icon.addEventListener('click',function(){
+      const targetID=this.getAttribute('data-target');
+      const passwordInput = document.getElementById(targetID);
+      
+
+      if(passwordInput.type==='password'){
+        passwordInput.type='text';
+        this.classList.remove('fa-eye-slash');
+        this.classList.add('fa-eye');
+      }
+      else{
+        passwordInput.type='password';
+        this.classList.remove('fa-eye');
+        this.classList.add('fa-eye-slash');
+      }
+
+    });
+  });  
+
+  // inputing user data in local Storage
+  document.getElementById("signUp").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  let isLogin=false;
+  let wishlist=[];
+
+  const usernameError=document.getElementById('usernameError');
+  const emailError = document.getElementById('emailError');
+  const passwordError=document.getElementById('passwordError');
+  const confirmedPasswordError=document.getElementById('confirmedPasswordError');
+  let isValid=true;
+  const usernameRegex=/^[a-zA-Z][a-zA-Z0-9_]{2,15}$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9]{4,}$/;
+  
+  if(!usernameRegex.test(username)){
+    usernameError.textContent="username must start with an alphabet and must not contain any special character."
+    isValid=false;
+  }
+  else {
+    usernameError.textContent='';
+  }
+  
+  if(!emailRegex.test(email)) {
+    emailError.textContent = 'email must follow username@domain.extension structure without any space ';
+    isValid = false;
+  }else{
+    emailError.textContent=''
+  }
+
+  if(!passwordRegex.test(password)){
+    passwordError.textContent='password must include atleast 1 lowercase, 1 uppercase, digit and should have minimum length of 4';
+    isValid=false;
+  }
+  else{
+    passwordError.textContent='';
+  }
+ 
+  if (password !== confirmPassword) {
+    confirmedPasswordError.textContent='passwords should be same';
+    isValid=false;
+    
+  }
+  else{
+    confirmedPasswordError.textContent='';
+  }
+
+  if(!isValid){
+    alert('Please enter valid details before registration!.');
+    return;
+  }
+
+  let localData = JSON.parse(localStorage.getItem("users")) || [];
+
+  let existingUser = localData.find((user) => user.username === username);
+  if (existingUser) {
+    alert("Username already exists! Please choose another.");
+    return;
+  }
+
+  const newUser = {
+    email: email,
+    username: username,
+    password: password,
+    isLogin: isLogin,
+    wishlist: wishlist,
+  };
+
+  localData.push(newUser);
+
+  localStorage.setItem("users", JSON.stringify(localData));
+
+  alert('Registration Successful!');
+  window.location.href = "login.html";
+});
+
+  </script>
+</body>
+</html>
